@@ -1,0 +1,449 @@
+/* Iwan 3. Shared system for Moodle 5.0. Use logical edges in both directions. */
+body {
+    --iw-ink: #143347;
+    --iw-dim: #526977;
+    --iw-sea: #076660;
+    --iw-line: #d9e5e6;
+    --iw-paper: #fff;
+    --iw-wash: #f3f7f8;
+    --iw-mint: #e4f4ef;
+    --iw-lift: 0 5px 18px rgba(18, 54, 72, .055);
+    --iw-radius: 1rem;
+}
+body.fv-night {
+    --iw-ink: #edf6fa;
+    --iw-dim: #bad1dc;
+    --iw-sea: #95e0ce;
+    --iw-line: #395669;
+    --iw-paper: #162f40;
+    --iw-wash: #102837;
+    --iw-mint: #214456;
+}
+.iw-section { margin: 0 auto 1rem; max-width: 100%; }
+.iw-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .92rem 1.25rem;
+    border-radius: var(--iw-radius);
+    background: linear-gradient(112deg, #102d43, #10545b);
+    color: white;
+    box-shadow: var(--iw-lift);
+}
+.iw-mark { position: relative; z-index: 1; }
+.iw-controls { position: static; }
+.iw-mark span { display: block; color: #b6e6db; font-size: .79rem; }
+.iw-mark strong { display: block; font-size: 1.13rem; }
+.iw-sky { width: 0; flex: 1 1 0; min-width: 0; height: 5.2rem; align-self: flex-end; margin-bottom: -.92rem; pointer-events: none; }
+.iw-controls { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.iw-controls .iw-find { margin: 0; }
+.iw-controls .iw-find > button, .iw-shortcuts summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .48rem;
+    background: #194658;
+    border: 1px solid #93c9c6;
+    border-radius: .75rem;
+    color: white;
+    cursor: pointer;
+    padding: .5rem .85rem;
+    font-weight: 500;
+    font-size: .92rem;
+    min-height: 2.75rem;
+    list-style: none;
+}
+.iw-shortcuts summary::-webkit-details-marker { display: none; }
+/* Keep the default shortcut trigger legible on the dark Persian banner. */
+.iw-shortcuts summary { color: #fff; background: #194658; border-color: #93c9c6; }
+/* Gold is reserved for hover/open feedback, never the default text state. */
+.iw-controls .iw-find > button:hover,
+.iw-shortcuts[open] summary,
+.iw-shortcuts summary:hover { color: #102d43; background: #ffda98; border-color: #ffda98; }
+.iw-shortcuts nav {
+    position: absolute;
+    inset-inline-end: .6rem;
+    top: 100%;
+    margin-top: .55rem;
+    z-index: 1025;
+    width: 33rem;
+    max-width: 96%;
+    max-height: 54vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .95rem;
+    border-radius: 1rem;
+    border: 1px solid var(--iw-line);
+    box-shadow: 0 14px 40px rgba(10, 40, 60, .18);
+    background: var(--iw-paper);
+    color: var(--iw-ink);
+}
+.iw-shortcuts input.form-control { width: 100%; max-width: none; margin-bottom: .6rem; }
+.iw-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .28rem; }
+.iw-options a:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .62rem;
+    min-height: 2.75rem;
+    border-radius: .6rem;
+    font-size: .93rem;
+    color: var(--iw-ink);
+    overflow-wrap: anywhere;
+}
+.iw-options i { width: 1.4rem; text-align: center; color: var(--iw-sea); }
+.iw-options a:hover, .iw-options a:focus-visible { background: var(--iw-mint); color: var(--iw-sea); }
+.iw-local strong { display: block; margin-block: .6rem; padding-top: .7rem; border-top: 1px solid var(--iw-line); }
+.iw-band summary:focus-visible, .iw-controls .iw-find > button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+/* Navigation, drawers and page hierarchy. Leave Boost moremenu overflow measurements alone. */
+#page-header h1, .page-context-header, .activityname, .card-title { overflow-wrap: anywhere; }
+#page-header .breadcrumb { font-size: .875rem; row-gap: .35rem; }
+#page-header .breadcrumb-item a { color: var(--iw-sea); }
+#page-header .breadcrumb-item.active { color: var(--iw-dim); }
+#page-header .page-header-image .userpicture { box-shadow: 0 0 0 4px var(--iw-mint); }
+.secondary-navigation .moremenu .nav-link.active { border-bottom-color: var(--iw-sea); }
+.drawer .drawerheader { border-bottom: 1px solid var(--iw-line); margin-bottom: .5rem; }
+.drawer .block.card { border: 1px solid var(--iw-line); border-radius: .92rem; margin-bottom: .85rem; }
+.drawer .block .card-title { font-size: 1.05rem; }
+.drawer .courseindex-section { padding-block: .26rem; border-bottom: 1px solid var(--iw-line); }
+.drawer .courseindex-item { border-radius: .65rem; }
+.drawer .courseindex-item:not(.pageitem):hover { background-color: var(--iw-mint); }
+.drawer .courseindex-item.pageitem { background-color: #12535a; color: white; }
+.drawer .courseindex-item.pageitem a { color: white; }
+.drawer-toggler .btn, .btn-footer-popover { box-shadow: var(--iw-lift); }
+.popover-region-container, .popover, .dropdown-menu { border-radius: .9rem; }
+.popover-region-container { box-shadow: 0 14px 35px rgba(14,48,62,.13); }
+.modal-content { border-radius: 1.15rem; }
+.modal-content .modal-header { border-color: var(--iw-line); padding-block: 1rem; }
+.modal-content .modal-title { font-size: 1.22rem; }
+.modal-content .modal-footer { border-color: var(--iw-line); gap: .25rem; }
+.alert { border-radius: .84rem; overflow-wrap: anywhere; }
+.alert a:not(.btn) { text-decoration: underline; text-underline-offset: .18em; }
+.pagination .page-link { font-variant-numeric: tabular-nums; }
+.btn-primary:hover { box-shadow: 0 4px 12px rgba(4,84,81,.16); }
+.btn:not(.btn-sm):not(.btn-link):not(.btn-icon).btn-primary { font-weight: 500; }
+.form-control:focus, .form-select:focus { border-color: #086c69; box-shadow: 0 0 0 .19rem rgba(8,108,105,.18); }
+.form-control.is-invalid:focus { border-color: #b52943; box-shadow: 0 0 0 .19rem rgba(181,41,67,.18); }
+input[type=checkbox], input[type=radio] { accent-color: #086c69; }
+.mform .fitem .col-form-label, .settingsform .form-label label { font-weight: 500; }
+.mform .fitem { padding-block: .29rem; }
+.mform fieldset.clearfix > legend, .mform .fheader { color: var(--iw-ink); }
+.mform .fdescription, .settingsform .form-text { font-size: .91rem; line-height: 1.85; }
+.mform .fcontainer .form-control, .mform .fcontainer .form-select { max-width: 100%; }
+.mform .form-autocomplete-selection [role=option] { border-radius: .55rem; }
+.mform .form-autocomplete-suggestions { border-radius: .7rem; box-shadow: var(--iw-lift); }
+.filemanager .fp-navbar, .file-picker .fp-navbar { background: var(--iw-wash); border-color: var(--iw-line); }
+.filemanager .fp-content, .filemanager .fp-navbar, .filepicker .filepicker-filelist { border-color: #bdcfd2; }
+.filemanager .dndupload-target, .filepicker .dndupload-target { border-radius: .8rem; color: var(--iw-dim); }
+.filemanager .fp-filename { overflow-wrap: anywhere; }
+
+/* Course catalogue, enrolled learning and authoring. */
+.path-course .coursebox, .path-enrol .coursebox, .path-course .course_category_tree .category > .info {
+    border: 1px solid var(--iw-line);
+    background: var(--iw-paper);
+    box-shadow: var(--iw-lift);
+    border-radius: var(--iw-radius);
+    margin-block: .85rem;
+    padding: 1.1rem;
+}
+.course_category_tree .category > .info > .categoryname { font-size: 1.08rem; margin-bottom: 0; }
+.course_category_tree .category .numberofcourse { color: var(--iw-dim); font-size: .9rem; }
+.coursebox .coursename { font-size: 1.12rem; }
+.coursebox .content .courseimage img { border-radius: .82rem; max-width: 100%; }
+.coursebox .content .summary { line-height: 1.95; }
+.coursebox .teachers { font-size: .91rem; }
+.block_myoverview .course-card, .block_recentlyaccessedcourses .dashboard-card { box-shadow: var(--iw-lift); }
+.block_myoverview .progress, .dashboard-card .progress { height: .48rem; border-radius: 1rem; }
+.block_myoverview .course-info-container { padding: 1rem; }
+.block_timeline .list-group-item, .block_recentlyaccesseditems .list-group-item { border-color: var(--iw-line); }
+.block_timeline .event-name { font-weight: 500; }
+.course-content .course-section .section-item { margin-block: .7rem; border: 1px solid var(--iw-line); }
+.course-content .sectionname { font-size: 1.2rem; }
+.course-content .course-section.current > .section-item { border-inline-start: .28rem solid #086c69; }
+.course-content .activity-item .activityname { font-weight: 500; }
+body:not(.editing) .course-content .activity-item { padding-block: .92rem; }
+body:not(.editing) .course-content .activity + .activity { border-top: 1px solid #e8efef; }
+.activityiconcontainer { border-radius: .88rem; }
+.activity-information .activity-dates { font-size: .93rem; line-height: 1.95; }
+.path-mod .activity-header { border: 1px solid var(--iw-line); padding: 1rem 1.25rem; }
+.path-mod .activity-header:empty { padding: 0; border: 0; }
+.path-mod .activity-navigation { border-top: 1px solid var(--iw-line); padding-block: 1rem; margin-top: 1.5rem; }
+.editing .course-content .section-item { border-style: dashed; }
+.editing .course-content .section-item:focus-within { border-color: #086c69; }
+.modchooser .option, .modchooser .optioninfo { border-radius: .8rem; }
+.modchooser .option:hover { background-color: var(--iw-mint); }
+#page-course-management .listing { border-radius: .9rem; border-color: var(--iw-line); }
+#page-course-management .listing .listitem { border-color: var(--iw-line); }
+#page-course-management .listing .listitem[data-selected="1"] > div { background-color: var(--iw-mint); }
+
+/* Data surfaces. Keep Moodle's native table semantics, fixed columns and status colours. */
+.generaltable, .table, .gradeparent, .user-grade, .calendarmonth { font-variant-numeric: tabular-nums; }
+.generaltable, .table { --bs-table-border-color: var(--iw-line); --bs-table-hover-bg: rgba(8,108,105,.055); --bs-table-striped-bg: rgba(20,65,80,.023); }
+.generaltable > thead > tr > th, .path-report .table > thead > tr > th,
+.path-admin .table > thead > tr > th, .path-user .table > thead > tr > th {
+    background-color: var(--iw-wash);
+    color: var(--iw-ink);
+    border-bottom: 1px solid #b8ced0;
+    padding-block: .86rem;
+    font-weight: 700;
+    font-size: .9rem;
+    vertical-align: middle;
+}
+.generaltable > tbody > tr > td, .generaltable > tbody > tr > th {
+    vertical-align: middle;
+    padding-block: .82rem;
+    border-color: var(--iw-line);
+}
+.path-user .generaltable .userpicture, .path-admin .generaltable .userpicture { margin-inline-end: .48rem; }
+.table-responsive { border-radius: .8rem; scrollbar-color: #91b6b5 transparent; }
+.path-grade .user-grade .levelodd, .path-grade .user-grade .leveleven { border-color: var(--iw-line); }
+.path-grade .user-grade .grade, .path-grade .user-grade .percentage { font-weight: 700; }
+.path-grade .user-grade .category, .path-grade .user-grade .courseitem { font-size: 1rem; }
+.path-grade .user-grade .courseitem { border-top: 2px solid #35877e; }
+.path-grade .gradeparent .heading, .path-grade .gradeparent .user { font-weight: 500; }
+.path-grade .gradeparent .cell { border-color: var(--iw-line); }
+.path-grade .gradeparent .cell:focus-within { outline: 2px solid #086c69; outline-offset: -2px; }
+.path-grade .gradeparent .userpicture { border-radius: 50%; }
+.path-grade .gradeparent input[type=text] { border-radius: .35rem; }
+.path-report .chart-area, .path-reportbuilder .reportbuilder-report, .path-grade .chart-area {
+    padding: .9rem;
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius);
+}
+.reportbuilder-filters, .reportbuilder-wrapper .reportbuilder-table { margin-block: 1rem; }
+
+/* Assessment. Preserve question flags, correctness icons, timers and disabled choices. */
+.que .info, .que .formulation, .que .outcome, .que .comment, .que .history { border-radius: .92rem; }
+.que .info { border-color: var(--iw-line); }
+.que .info .no { font-size: 1.05rem; }
+.que .info .state, .que .info .grade { line-height: 1.7; }
+.que .qtext { font-size: 1.04rem; line-height: 1.95; }
+.que.multichoice .answer > div, .que.truefalse .answer > div, .path-mod-choice .choices .option {
+    padding: .68rem .82rem;
+    margin-block: .48rem;
+    border-radius: .72rem;
+    border: 1px solid #c6dbdc;
+}
+.que.multichoice .answer > div:not(.correct):not(.incorrect):not(.partiallycorrect),
+.que.truefalse .answer > div:not(.correct):not(.incorrect):not(.partiallycorrect) { background-color: white; }
+.que.multichoice .answer > div:focus-within, .que.truefalse .answer > div:focus-within,
+.path-mod-choice .choices .option:focus-within { outline: 2px solid #086c69; }
+.que .specificfeedback, .que .generalfeedback { line-height: 1.9; }
+#mod_quiz_navblock .qnbutton { border-radius: .46rem; font-variant-numeric: tabular-nums; }
+#mod_quiz_navblock .qnbutton.thispage { outline: 2px solid #086c69; outline-offset: 2px; }
+#quiz-timer, .quizreviewsummary { font-variant-numeric: tabular-nums; }
+.path-mod-quiz .quizattemptsummary, .path-mod-quiz .quizreviewsummary { margin-block: 1rem; }
+.path-mod-assign .submissionstatustable, .path-mod-assign .feedbacktable,
+.path-mod-assign .gradingsummary, .path-mod-workshop .submission-summary,
+.path-mod-feedback .feedback-item, .path-mod-feedback .itemtitle,
+.path-mod-quiz .quizinfo, .path-question .questionbank-navigation {
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius);
+    margin-block: 1rem;
+    padding: 1rem;
+    box-shadow: var(--iw-lift);
+}
+.path-mod-assign .submissionstatustable .generaltable, .path-mod-assign .feedbacktable .generaltable { margin-bottom: 0; }
+.path-mod-assign .submissionstatustable th, .path-mod-assign .feedbacktable th { background: var(--iw-wash); }
+.path-mod-assign .submissionlinks, .path-mod-workshop .submission-summary .title { font-weight: 500; }
+.path-mod-workshop .userplan .active { border-top: 3px solid #076660; }
+.path-mod-workshop .collapsibleregioncaption { color: var(--iw-sea); }
+.path-mod-feedback .itemname { font-weight: 500; }
+.path-mod-choice .choices .option:hover { background-color: var(--iw-wash); }
+.path-question .questionbankwindow .categoryinfo, .path-mod-qbank .categoryinfo { border-inline-start: .25rem solid #35877e; padding-inline-start: .9rem; }
+
+/* Forums, collaborative authoring, content and external learning tools. */
+.path-mod-forum .forumpost {
+    border-radius: var(--iw-radius);
+    border-color: var(--iw-line) !important;
+    padding: 1.12rem !important;
+    box-shadow: var(--iw-lift);
+}
+.path-mod-forum .forumpost.unread { border-inline-start: .28rem solid #08786d !important; }
+.forumpost .header .h6 { font-size: 1.04rem; }
+.forumpost .post-content-container, .forumpost .body-content-container { line-height: 1.93; overflow-wrap: anywhere; }
+.forumpost .post-actions { gap: .55rem; }
+.path-mod-forum .discussion-list .topic { font-weight: 500; }
+.path-mod-forum .discussion-list .author { font-size: .9rem; }
+.path-mod-glossary .glossarypost, .path-mod-glossary .mod-glossary-entry,
+.path-mod-data .defaulttemplate-single-body, .path-mod-data .defaulttemplate-list-body,
+.path-mod-wiki .wiki-toc, .path-mod-scorm .scormattemptcounts, .path-mod-folder .foldertree {
+    padding: 1rem;
+    margin-block: 1rem;
+    border-radius: .92rem;
+    border: 1px solid var(--iw-line);
+}
+.path-mod-glossary .concept, .path-mod-data .fieldname, .path-mod-wiki .wiki-diff-heading { font-weight: 700; }
+.path-mod-wiki .wiki-toc, .path-mod-data .datapreferences { background: var(--iw-wash); }
+.path-mod-book .book_content, .path-mod-page #region-main .generalbox,
+.path-mod-lesson .contents, .path-mod-wiki .wiki_content, .path-mod-glossary .entrybox {
+    line-height: 2.05;
+    font-size: 1.045rem;
+    overflow-wrap: anywhere;
+}
+.path-mod-book .book_content, .path-mod-page #region-main .generalbox {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding-block: .85rem;
+}
+.book_content h2, .book_content h3, .path-mod-page .generalbox h2 { margin-block: 1.3rem .8rem; }
+.book_content blockquote, .path-mod-page .generalbox blockquote, .forumpost blockquote {
+    padding: .9rem 1.15rem;
+    border-inline-start: .23rem solid #25897c;
+    background: var(--iw-wash);
+    border-radius: .55rem;
+}
+.book_toc li, .foldertree li, .path-mod-scorm .structurelist li { padding-block: .28rem; }
+.path-mod-lesson .lessonbutton .btn { margin-block: .4rem; }
+.path-mod-lesson .progress { border-radius: .85rem; }
+.path-mod-resource .resourceworkaround, .path-mod-url .urlworkaround,
+.path-mod-bigbluebuttonbn .activity-description, .path-mod-jitsi .activity-description,
+.path-mod-customcert .generalbox { padding: .92rem; background: var(--iw-wash); border-radius: .9rem; }
+.path-mod-lti #contentframe, .path-mod-imscp #imscp_content, .path-mod-h5pactivity .h5p-iframe,
+.path-mod-scorm .scoframe, .path-mod-resource #resourceobject { border-radius: .8rem; }
+.path-mod-folder .foldertree a, .path-mod-url .urlworkaround a { overflow-wrap: anywhere; }
+
+/* Accounts, calendar, achievements and communication. */
+.userprofile .profile_tree .node_category, #page-user-preferences #region-main .card,
+.path-badges .badgeinfo, .path-user .userprofile .description, .path-blog .forumpost,
+.path-competency .competency-summary {
+    border-radius: var(--iw-radius);
+    border: 1px solid var(--iw-line);
+    box-shadow: var(--iw-lift);
+    overflow-wrap: anywhere;
+}
+.userprofile .profile_tree .node_category .lead, #page-user-preferences #region-main .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding-bottom: .78rem;
+    border-bottom: 1px solid var(--iw-line);
+    margin-bottom: .8rem;
+}
+.userprofile .profile_tree .contentnode dt { font-weight: 500; color: var(--iw-dim); font-size: .88rem; }
+.userprofile .profile_tree .contentnode dd { margin-block: .18rem .82rem; }
+#page-user-preferences #region-main .card-text ul { list-style: none; padding-inline-start: 0; }
+#page-user-preferences #region-main .card-text a, .userprofile .profile_tree li > a {
+    display: block;
+    padding: .56rem .6rem;
+    border-radius: .55rem;
+}
+#page-user-preferences #region-main .card-text a:hover, .userprofile .profile_tree li > a:hover { background: var(--iw-mint); }
+.path-user .userprofile .description { padding: 1rem; margin-bottom: 1rem; }
+.path-badges .badges li { padding: .9rem; border-radius: .95rem; }
+.path-badges .badges li:hover { background-color: var(--iw-wash); }
+.path-calendar .maincalendar .calendar-controls { padding-block: .7rem; }
+.path-calendar .maincalendar .calendarmonth { table-layout: fixed; width: 100%; }
+.path-calendar .calendarmonth th { padding-block: .86rem; background: var(--iw-wash); font-size: .93rem; }
+.path-calendar .calendarmonth td { border-color: var(--iw-line); }
+.path-calendar .calendarmonth td.dayblank { background-color: var(--iw-wash); }
+.path-calendar .calendarmonth td.today { background-color: var(--iw-mint); }
+.path-calendar .calendarmonth .day-number { font-weight: 500; }
+.path-calendar .calendarmonth .eventname { font-size: .82rem; overflow-wrap: anywhere; }
+.path-calendar .maincalendar .event { border-radius: .94rem; box-shadow: var(--iw-lift); margin-block: .85rem; }
+.path-calendar .maincalendar .event .description { line-height: 1.9; }
+.message-app, .notification-area { border-radius: .95rem; border-color: var(--iw-line); }
+.message-app [data-region="content-message-container"] { background-color: #f0f5f6; }
+.message-app .message.send, .message-app .message.received { border-radius: .93rem !important; box-shadow: var(--iw-lift); }
+.message-app .message.send:not(.selected) { background-color: #d7f0e9; color: #123942; }
+.message-app .message.send .tail { border-bottom-color: #d7f0e9; }
+.message-app .message .text-to-display { line-height: 1.9; overflow-wrap: anywhere; }
+.message-app .message .time { font-variant-numeric: tabular-nums; }
+.message-app .list-group-item, .notification-area .content-item-container { border-color: var(--iw-line); }
+.content-item-container.notification.unread { border-inline-start: .24rem solid #168074; }
+.notification-area .notification-message { line-height: 1.8; }
+.notification-area .empty-text { color: var(--iw-dim); }
+
+/* Administration, search, backup and enrolment. */
+#page-admin-search #region-main .tab-pane > .container-fluid > .row,
+.settingsform .form-item, .adminsettings .form-item {
+    margin: .85rem 0;
+    padding: 1rem .5rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    box-shadow: var(--iw-lift);
+}
+#page-admin-search #region-main .tab-pane .col-sm-3 { color: var(--iw-ink); font-weight: 700; }
+#page-admin-search #region-main .tab-pane ul.list-unstyled { margin: 0; }
+#page-admin-search #region-main .tab-pane .list-unstyled a {
+    display: block;
+    padding: .5rem .72rem;
+    border-radius: .58rem;
+    overflow-wrap: anywhere;
+}
+#page-admin-search #region-main .tab-pane .list-unstyled a:hover { background-color: var(--iw-mint); }
+.settingsform .form-shortname { overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; }
+.settingsform .form-setting, .adminsettings .form-setting { overflow-wrap: anywhere; }
+.settingsform .form-item:focus-within, .adminsettings .form-item:focus-within { border-color: #35877e; }
+.settingsform .form-defaultinfo { font-size: .85rem; margin-top: .35rem; }
+.adminpagetitle { font-size: 1.16rem; padding-top: 1.2rem; }
+.adminpagepath { font-size: .91rem; }
+.path-backup .backup_progress, .path-backup .restore_progress, .path-enrol .enrolmenticons,
+.path-admin .environmenttable { margin-block: 1rem; }
+.path-backup .backup_progress, .path-backup .restore_progress {
+    padding: .86rem;
+    background: var(--iw-wash);
+    border-radius: .8rem;
+}
+.path-search .result, .path-enrol .generalbox.info, .path-admin .plugincheckwrapper {
+    padding: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .92rem;
+    margin-block: .92rem;
+}
+.path-search .result h3 { font-size: 1.13rem; }
+.path-admin .pluginname, .path-enrol .enrol-instance { font-weight: 500; }
+.pagelayout-maintenance #region-main, .pagelayout-login .login-container { border-radius: 1.2rem; }
+.pagelayout-login .login-form .login-form-submit .btn { min-height: 2.9rem; }
+
+/* Responsive and print variants. */
+@media (min-width: 992px) {
+    #page-admin-search #region-main .tab-pane ul.list-unstyled { columns: 2; column-gap: 1.25rem; }
+    #page-admin-search #region-main .tab-pane li { break-inside: avoid; }
+    #page-user-preferences #page.drawers .main-inner, #page-admin-search #page.drawers .main-inner,
+    .path-calendar #page.drawers .main-inner, .pagelayout-mypublic #page.drawers .main-inner { max-width: 75rem; }
+}
+@media (max-width: 991.98px) {
+    .iw-sky { height: 4.3rem; }
+    .iw-section[data-iwan=learn] .iw-sky { display: none; }
+    .iw-controls { position: static; }
+    .iw-shortcuts nav { inset-inline-end: 0; max-width: 100%; margin-top: .3rem; }
+}
+@media (max-width: 767.98px) {
+    #page.drawers .main-inner { border-radius: .8rem; }
+    .iw-band { padding: .84rem; }
+    .iw-mark strong { font-size: 1.04rem; }
+    .iw-sky { display: none; }
+    .iw-shortcuts summary, .iw-controls .iw-find > button { padding: .46rem .58rem; font-size: .86rem; }
+    .iw-controls { gap: .45rem; }
+    .settingsform .form-item, .adminsettings .form-item { padding: .8rem .12rem; }
+    .path-mod-forum .forumpost { padding: .76rem !important; }
+    .path-mod .activity-header, .path-mod-assign .submissionstatustable, .path-mod-assign .feedbacktable { padding: .7rem; }
+    .path-calendar .calendarmonth th { font-size: .78rem; padding-inline: 0; }
+    .path-calendar .calendarmonth td.day { padding-inline: 0; text-align: center; }
+    .path-calendar .calendarmonth .day-number-circle { max-width: 100%; }
+    .generaltable > tbody > tr > td, .generaltable > tbody > tr > th { padding-block: .64rem; }
+    .path-mod-book .book_content, .path-mod-page #region-main .generalbox { font-size: 1rem; }
+    .form-control, .form-select { font-size: 1rem; }
+    .path-course .coursebox, .path-enrol .coursebox { padding: .8rem; }
+    .path-mod-forum .indent { margin-inline-start: .5rem; }
+}
+@media (max-width: 420px) {
+    .iw-options { grid-template-columns: minmax(0, 1fr); }
+    .iw-shortcuts nav { padding: .7rem; }
+    .iw-band { gap: .55rem; }
+    .iw-mark { width: 100%; }
+    .iw-controls { width: 100%; }
+    .iw-section .iw-sky { display: none; }
+    .iw-section[data-iwan=learn] .iw-sky { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .iw-section *, .course-card, .coursebox, .btn, .dashboard-card { transition: none !important; }
+}
+@media print {
+    .iw-section, .iw-find, .drawer-toggler, .btn-footer-popover { display: none !important; }
+    #page.drawers .main-inner, .path-mod-forum .forumpost, .userprofile .profile_tree .node_category { box-shadow: none; }
+    .que, .forumpost, .user-grade tr { break-inside: avoid; }
+}

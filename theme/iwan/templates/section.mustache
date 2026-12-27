@@ -1,0 +1,38 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<div class="iw-section d-print-none" data-iwan="{{area}}">
+    <div class="iw-band">
+        <div class="iw-mark">
+            <span>{{#str}}brand, theme_iwan{{/str}}</span>
+            <strong>{{title}}</strong>
+        </div>
+        <svg preserveAspectRatio="xMidYMax meet" class="iw-sky" viewBox="0 0 320 88" aria-hidden="true" focusable="false">
+            <circle cx="110" cy="48" r="31" fill="none" stroke="#92dcca" opacity=".6"/>
+            <circle cx="110" cy="48" r="22" fill="#ffce88"/>
+            <path fill="#40898a" d="M0 88V76H18V64H36V52H54V40H72V28H90V88M126 88V60Q126 35 165 13Q204 35 204 60V88"/>
+            <path fill="#9adac7" d="M141 88V63Q141 44 165 30Q189 44 189 63V88M196 88V48H300V88"/>
+            <path fill="#123d50" d="M151 88V66Q151 54 165 45Q179 54 179 66V88M204 88V74a12 12 0 0 1 24 0V88h10V74a12 12 0 0 1 24 0V88h10V74a12 12 0 0 1 24 0V88M48 88V66H142V88"/>
+            <path stroke="#ffce88" stroke-width="2" d="M195 53H301M45 67H141"/>
+        </svg>
+        <div class="iw-controls">
+            {{#finder}}{{> theme_iwan/find }}{{/finder}}
+            <details class="iw-shortcuts">
+                <summary><i aria-hidden="true" class="fa fa-bars"></i> {{#str}}quick, theme_iwan{{/str}}</summary>
+                <nav aria-label="{{#str}}quick, theme_iwan{{/str}}">
+                    <input type="search" class="form-control" hidden autocomplete="off"
+                        aria-label="{{#str}}linksfilter, theme_iwan{{/str}}" placeholder="{{#str}}linksfilter, theme_iwan{{/str}}">
+                    <div class="iw-options">
+                        {{#links}}<a href="{{url}}"><i class="fa fa-{{icon}}" aria-hidden="true"></i><span>{{text}}</span></a>{{/links}}
+                    </div>
+                    <div class="iw-local" hidden>
+                        <strong>{{#str}}localoptions, theme_iwan{{/str}}</strong>
+                        <div class="iw-options"></div>
+                    </div>
+                    <div role="status" hidden>{{#str}}nomatch, theme_iwan{{/str}}</div>
+                </nav>
+            </details>
+        </div>
+    </div>
+</div>
+{{#js}}
+require(['theme_iwan/section'], function(section) { section.init(); });
+{{/js}}

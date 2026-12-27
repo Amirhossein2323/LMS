@@ -1,0 +1,1884 @@
+/*
+ * Iwan 3.1 — page-by-page design system.
+ * Moodle 5.0 / Boost child theme. Native Moodle markup, permissions and
+ * form controls remain authoritative; this layer changes presentation only.
+ */
+
+body {
+    --iw-copper: #b66d45;
+    --iw-saffron: #e8b86d;
+    --iw-indigo: #364d70;
+    --iw-terracotta: #a85e4d;
+    --iw-olive: #657b55;
+    --iw-plum: #76566f;
+    --iw-cyan: #3e8586;
+    --iw-heading: #18384b;
+    --iw-soft-shadow: 0 12px 34px rgba(20, 48, 62, .075);
+    --iw-card-shadow: 0 4px 16px rgba(20, 48, 62, .045);
+    --iw-radius-xl: 1.35rem;
+    --iw-radius-lg: 1rem;
+    --iw-radius-md: .75rem;
+}
+
+/* The application shell: a restrained Persian geometry, not ornamental noise. */
+#page.drawers {
+    background-color: #f3f6f5;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(20, 77, 77, .035) 1px, transparent 1.2px),
+        linear-gradient(135deg, rgba(232, 184, 109, .035), transparent 38%);
+    background-size: 18px 18px, auto;
+}
+#page.drawers .main-inner {
+    border: 1px solid rgba(208, 222, 220, .72);
+    box-shadow: var(--iw-soft-shadow);
+}
+#page-header {
+    position: relative;
+    padding-block: .35rem .9rem;
+}
+#page-header::after {
+    content: "";
+    display: block;
+    width: 4.2rem;
+    height: .2rem;
+    margin-top: .8rem;
+    border-radius: 2rem;
+    background: linear-gradient(90deg, var(--iw-page-accent, var(--iw-copper)), var(--iw-saffron), var(--iw-sea));
+    opacity: .9;
+}
+#page-header h1, #page-header .h1 { color: var(--iw-heading); }
+#region-main > .card, #region-main > .box, #region-main > .generalbox {
+    border-color: var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    box-shadow: var(--iw-card-shadow);
+}
+#page.drawers .main-inner, #region-main { min-width: 0; }
+
+/* Page identity accents. Each Moodle area receives a distinct, coherent mood. */
+body#page-admin-user, body#page-user-index, body.path-user {
+    --iw-page-accent: var(--iw-cyan);
+    --iw-page-wash: #eaf5f2;
+}
+body#page-course-index-category, body#page-course-index, body#page-course-search,
+body#page-course-management, body.path-course {
+    --iw-page-accent: var(--iw-olive);
+    --iw-page-wash: #f0f4e9;
+}
+body.path-grade, body.path-report, body.path-reportbuilder {
+    --iw-page-accent: var(--iw-indigo);
+    --iw-page-wash: #edf1f8;
+}
+body.path-mod-quiz, body.path-mod-assign, body.path-mod-workshop,
+body.path-question, body.path-mod-qbank {
+    --iw-page-accent: var(--iw-terracotta);
+    --iw-page-wash: #fbf0e9;
+}
+body.path-calendar, body.path-message, body.path-blog, body.path-mod-forum {
+    --iw-page-accent: var(--iw-plum);
+    --iw-page-wash: #f5eef5;
+}
+body.path-admin, body#page-admin-search, body.path-backup, body.path-enrol {
+    --iw-page-accent: var(--iw-copper);
+    --iw-page-wash: #faf1e8;
+}
+body.path-badges, body.path-competency, body.path-admin-tool-lp {
+    --iw-page-accent: #8a7441;
+    --iw-page-wash: #f7f3e7;
+}
+
+/* User directory and participants — data-first, searchable, comfortable. */
+#page-admin-user #region-main, #page-user-index #region-main {
+    --iw-list-surface: #fff;
+}
+#page-admin-user #region-main .userlist, #page-user-index #region-main .userlist,
+#page-admin-user #region-main #users, #page-user-index #region-main #participantsform {
+    padding: clamp(.8rem, 2vw, 1.35rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: var(--iw-list-surface);
+    box-shadow: var(--iw-card-shadow);
+}
+#page-admin-user #region-main .userlist .singleselect,
+#page-user-index #region-main .userlist .singleselect,
+#page-admin-user #region-main .userlist .mform,
+#page-user-index #region-main .userlist .mform {
+    margin-block: .55rem 1rem;
+}
+#page-admin-user #region-main .userlist table,
+#page-user-index #region-main .userlist table,
+#page-user-index #region-main #participantsform table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: white;
+}
+#page-admin-user .userlist table thead th,
+#page-user-index .userlist table thead th,
+#page-user-index #participantsform table thead th {
+    background: linear-gradient(180deg, #f3f7f6, #eaf2f0);
+    color: #234657;
+    border-bottom: 1px solid #cbdcda;
+    white-space: nowrap;
+}
+#page-admin-user .userlist table tbody tr:hover,
+#page-user-index .userlist table tbody tr:hover,
+#page-user-index #participantsform table tbody tr:hover { background: #f0f8f5; }
+#page-admin-user .userlist .userpicture,
+#page-user-index .userlist .userpicture { box-shadow: 0 0 0 3px #e3f1ec; }
+#page-admin-user .userlist .userinitials,
+#page-user-index .userlist .userinitials { border: 2px solid #d5e9e2; }
+#page-admin-user .userlist .action-menu, #page-user-index .userlist .action-menu { border-radius: 50%; }
+#page-admin-user .userlist .userlist tr td, #page-user-index .userlist tr td { vertical-align: middle; }
+#page-admin-user .userlist .userlist table .lastaccess,
+#page-user-index .userlist table .lastaccess { color: var(--iw-dim); font-size: .88rem; }
+#page-admin-user #region-main .form-inline, #page-user-index #region-main .form-inline { gap: .55rem; }
+
+/* Profiles — identity header, clear facts, distinct preference area. */
+#page-user-profile .userprofile, #page-user-view .userprofile,
+.pagelayout-mypublic .userprofile {
+    position: relative;
+    padding: clamp(1rem, 2.8vw, 2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: linear-gradient(145deg, #fff 0%, #f7fbf9 68%, #edf5f1 100%);
+    box-shadow: var(--iw-soft-shadow);
+}
+#page-user-profile .userprofile .page-context-header,
+#page-user-view .userprofile .page-context-header,
+.pagelayout-mypublic .userprofile .page-context-header {
+    padding: 1rem 1.1rem 1.35rem;
+    margin: -1rem -1rem 1.2rem;
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(232, 184, 109, .25), transparent 30%),
+        linear-gradient(115deg, #173b4c, #23665f);
+    color: #fff;
+}
+#page-user-profile .userprofile .page-context-header h2,
+#page-user-view .userprofile .page-context-header h2,
+.pagelayout-mypublic .userprofile .page-context-header h2 { color: #fff; }
+#page-user-profile .userprofile .page-context-header .userpicture,
+#page-user-view .userprofile .page-context-header .userpicture,
+.pagelayout-mypublic .userprofile .page-context-header .userpicture {
+    border: 4px solid rgba(255,255,255,.82);
+    box-shadow: 0 7px 22px rgba(0,0,0,.18);
+}
+.userprofile .profile_tree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.userprofile .profile_tree .node_category {
+    margin: 0;
+    padding: 1.05rem;
+    background: #fff;
+    border: 1px solid var(--iw-line);
+    box-shadow: var(--iw-card-shadow);
+}
+.userprofile .profile_tree .node_category .lead { color: var(--iw-heading); }
+.userprofile .profile_tree .contentnode { line-height: 1.9; }
+.userprofile .profile_tree .contentnode dd { overflow-wrap: anywhere; }
+#page-user-preferences #region-main .card,
+#page-user-edit #region-main .mform,
+#page-user-editadvanced #region-main .mform {
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    box-shadow: var(--iw-card-shadow);
+    background: #fff;
+}
+#page-user-preferences #region-main .card { overflow: hidden; }
+#page-user-preferences #region-main .card-title { background: #f2f7f4; padding: 1rem; }
+#page-user-preferences #region-main .card-text { padding: .3rem 1rem 1rem; }
+#page-user-preferences #region-main .card-text a { margin-block: .12rem; }
+#page-user-edit #region-main .mform, #page-user-editadvanced #region-main .mform { padding: clamp(.8rem, 2vw, 1.4rem); }
+
+/* Course catalogue and course management — library-like discovery. */
+#page-course-index-category #region-main > .course_category_tree,
+#page-course-index #region-main > .course_category_tree,
+#page-course-search #region-main .courses,
+#page-course-management #region-main .coursecat-management {
+    padding: clamp(.75rem, 2vw, 1.3rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: rgba(255,255,255,.88);
+    box-shadow: var(--iw-card-shadow);
+}
+#page-course-index-category .course_category_tree .category > .info,
+#page-course-index .course_category_tree .category > .info {
+    position: relative;
+    overflow: hidden;
+    border-inline-start: .28rem solid var(--iw-olive);
+    background: linear-gradient(110deg, #fff, #f5f8ef);
+}
+#page-course-index-category .course_category_tree .category > .info::after,
+#page-course-index .course_category_tree .category > .info::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: .9rem;
+    top: .7rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    opacity: .22;
+    background: repeating-linear-gradient(45deg, var(--iw-olive) 0 1px, transparent 1px 6px);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+#page-course-index-category .course_category_tree .category > .content,
+#page-course-index .course_category_tree .category > .content { padding-inline-start: .8rem; }
+#page-course-management .coursecat-management .listing,
+#page-course-management .coursecat-management .listitem { background: #fff; }
+#page-course-management .coursecat-management .listing { box-shadow: var(--iw-card-shadow); }
+#page-course-management .coursecat-management .listitem:hover { background: #f2f7f0; }
+#page-course-management .coursecat-management .managementheader,
+#page-course-management .coursecat-management .listing-actions { gap: .55rem; }
+#page-course-management .coursecat-management .listing-actions .btn { border-radius: 2rem; }
+#page-course-edit #region-main .mform, #page-course-editcategory #region-main .mform {
+    padding: clamp(.8rem, 2.3vw, 1.55rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+#page-course-edit #region-main fieldset, #page-course-editcategory #region-main fieldset {
+    margin-block: .9rem;
+    padding: 1rem;
+    border: 1px solid #dce8df;
+    border-radius: .9rem;
+    background: #fbfdfb;
+}
+
+/* Course room and activities — learning-first hierarchy. */
+#page-course-view #region-main .course-content,
+#page-course-view-topics #region-main .course-content,
+#page-course-view-weeks #region-main .course-content {
+    padding: clamp(.55rem, 1.6vw, 1rem);
+    border-radius: var(--iw-radius-xl);
+    background: rgba(255,255,255,.58);
+}
+.course-content .course-section .section-item {
+    position: relative;
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.course-content .course-section .sectionname { color: #1b4c50; }
+.course-content .course-section .sectionname::before {
+    content: "";
+    display: inline-block;
+    width: .42rem;
+    height: 1.2rem;
+    margin-inline-end: .55rem;
+    vertical-align: -.2rem;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, var(--iw-saffron), var(--iw-sea));
+}
+.course-content .activity-item { background: #fff; border-radius: .8rem; }
+.course-content .activity-item:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(20,48,62,.055); }
+.course-content .activity-item .activityiconcontainer { box-shadow: inset 0 0 0 1px rgba(16, 86, 78, .08); }
+.course-content .activity-item .activityname a { color: #21475a; }
+.editing .course-content .section-item { background: #fffefa; }
+.editing .course-content .activity-item { border: 1px dashed #d2dfd8; }
+#page-course-view .course-content .section-summary, .course-content .summary { line-height: 1.95; }
+
+/* Activity pages — distinct title, instructions, submission and feedback surfaces. */
+.path-mod #region-main > .activity-header,
+.path-mod #region-main > .box.generalbox,
+.path-mod #region-main > .mod_introbox {
+    background: linear-gradient(135deg, #fff, var(--iw-page-wash, #f5f8f7));
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    box-shadow: var(--iw-card-shadow);
+}
+.path-mod .activity-information { padding: .3rem .1rem; }
+.path-mod .activity-information .activity-dates .description-inner { color: var(--iw-dim); }
+.path-mod .activity-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem; }
+.path-mod .activity-navigation .btn { border-radius: 2rem; }
+.path-mod-assign .submissionstatustable, .path-mod-assign .feedbacktable,
+.path-mod-assign .gradingsummary, .path-mod-workshop .submission-summary {
+    background: #fff;
+}
+.path-mod-assign .submissionstatustable table th,
+.path-mod-assign .feedbacktable table th { width: 32%; }
+.path-mod-assign .submissionstatussubmitted, .path-mod-assign .submissionstatusdraft {
+    border-radius: .55rem;
+    padding: .25rem .55rem;
+}
+.path-mod-assign .gradingtable, .path-mod-workshop .gradingtable { background: #fff; }
+.path-mod-quiz #region-main .quizattempt,
+.path-mod-quiz #region-main .quizreviewsummary,
+.path-mod-quiz #region-main .quizattemptsummary {
+    padding: clamp(.6rem, 1.5vw, 1rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    background: #fff;
+}
+.path-mod-quiz .que { margin-block: 1rem; }
+.path-mod-quiz .que .formulation { border-inline-start: .22rem solid var(--iw-terracotta); background: #fffaf6; }
+.path-mod-quiz .que .info { background: #f8f4ef; }
+.path-mod-quiz #mod_quiz_navblock .qnbutton { min-width: 2.25rem; min-height: 2.25rem; }
+.path-mod-quiz #quiz-timer { border-radius: .8rem; box-shadow: var(--iw-card-shadow); }
+.path-mod-quiz .submitbtns { padding-top: 1rem; border-top: 1px solid var(--iw-line); }
+.path-mod-quiz-attempt #page.drawers .main-inner { max-width: 76rem; }
+.path-mod-quiz-attempt #region-main { background: transparent; box-shadow: none; }
+.path-mod-quiz-attempt .que .qtext { font-size: 1.08rem; }
+.path-mod-quiz-attempt .que .answer > div { transition: background .15s ease, border-color .15s ease; }
+
+/* Gradebook and reporting — precision, dense data, calm hierarchy. */
+.path-grade #region-main, .path-report #region-main, .path-reportbuilder #region-main {
+    min-width: 0;
+}
+.path-grade .grade-navigation, .path-grade .tertiary-navigation,
+.path-report .tertiary-navigation, .path-reportbuilder .tertiary-navigation {
+    padding: .6rem .8rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .85rem;
+    background: #fff;
+}
+.path-grade .gradeparent, .path-grade .user-grade,
+.path-report .generaltable, .path-reportbuilder .reportbuilder-report {
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-grade .gradeparent .heading, .path-grade .gradeparent .user,
+.path-grade .gradeparent .category { background: #eef2f8; }
+.path-grade .gradeparent .cell, .path-grade .user-grade td,
+.path-report .generaltable td, .path-reportbuilder .generaltable td { border-color: #dce4ef; }
+.path-grade .gradeparent input[type="text"], .path-grade .gradeparent input[type="number"] { min-width: 4.2rem; }
+.path-grade .gradeparent .gradeitemheader { color: #2e4569; }
+.path-report .reportlog, .path-report .reporttable, .path-reportbuilder .reportbuilder-wrapper {
+    overflow-x: auto;
+    border-radius: .9rem;
+}
+.path-report .chart-area, .path-grade .chart-area, .path-reportbuilder .reportbuilder-report .reportbuilder-chart {
+    background: linear-gradient(145deg, #fff, #f3f6fb);
+}
+
+/* Calendar — editorial agenda and readable month grid. */
+.path-calendar #region-main .maincalendar {
+    padding: clamp(.55rem, 1.8vw, 1.15rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-calendar .maincalendar .calendar-controls {
+    padding: .75rem;
+    border-radius: .8rem;
+    background: linear-gradient(110deg, #f5eff6, #f8f4ed);
+}
+.path-calendar .maincalendar .calendar-controls h2,
+.path-calendar .maincalendar .calendar-controls h3 { color: #5b4560; }
+.path-calendar .calendarmonth th { color: #5b4560; }
+.path-calendar .calendarmonth td { min-height: 5.2rem; }
+.path-calendar .calendarmonth td.today { background: #f6edf4; box-shadow: inset 0 0 0 2px var(--iw-plum); }
+.path-calendar .calendarmonth .eventname { display: inline-block; padding: .12rem .32rem; border-radius: .35rem; background: #f4eaf3; }
+.path-calendar .maincalendar .event { border-inline-start: .24rem solid var(--iw-plum); background: #fff; }
+.path-calendar .event .card-body { padding: 1rem; }
+
+/* Messaging and notifications — conversation-focused, readable on narrow screens. */
+.path-message #region-main .message-app,
+.path-message #region-main .notification-area {
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-message .message-app .message.send:not(.selected) { background: #e3f2ec; }
+.path-message .message-app .message.received:not(.selected) { background: #f3f1f7; }
+.path-message .message-app .message.send,
+.path-message .message-app .message.received { max-width: min(82%, 46rem); }
+.path-message .message-app [data-region="content-message-container"] { background: #f5f7f7; }
+.path-message .message-app [data-region="view-conversation"] { min-width: 0; }
+.path-message .notification-area .content-item-container { padding: .85rem; }
+.path-message .notification-area .content-item-container.notification.unread { background: #f1f8f5; }
+
+/* Forums and collaborative spaces — author / message hierarchy. */
+.path-mod-forum #region-main .forumpost,
+.path-mod-glossary #region-main .glossarypost,
+.path-blog #region-main .forumpost {
+    background: #fff;
+    border-radius: var(--iw-radius-xl) !important;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-mod-forum .forumpost .header, .path-blog .forumpost .header {
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--iw-line);
+}
+.path-mod-forum .forumpost .author, .path-blog .forumpost .author { color: var(--iw-dim); }
+.path-mod-forum .discussion-list .topic a { color: #294d60; }
+.path-mod-forum .discussion-list .topic:hover { background: #f5f8f6; }
+.path-mod-forum .forumheaderlist { border-radius: .9rem; overflow: hidden; }
+
+/* Administration — control room, grouped settings, strong information hierarchy. */
+.path-admin #region-main .settingsform,
+.path-admin #region-main .adminsettings,
+#page-admin-search #region-main .tab-content {
+    padding: clamp(.55rem, 1.8vw, 1.2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-admin #region-main .settingsform .form-item,
+.path-admin #region-main .adminsettings .form-item {
+    position: relative;
+    background: #fff;
+    border-inline-start: .18rem solid #e6d5c6;
+}
+.path-admin #region-main .settingsform .form-item:focus-within,
+.path-admin #region-main .adminsettings .form-item:focus-within { border-inline-start-color: var(--iw-copper); }
+.path-admin #region-main .form-item .form-label { color: #3e4f59; }
+.path-admin #region-main .form-item .form-description,
+.path-admin #region-main .form-item .form-text { color: #667780; }
+.path-admin #region-main .admin-tree .root_node, .path-admin #region-main .admin_tree .root_node { border-radius: .7rem; }
+.path-admin #region-main .admin-tree .tree_item, .path-admin #region-main .admin_tree .tree_item { padding-block: .36rem; }
+.path-admin #region-main .admin-tree .tree_item:hover, .path-admin #region-main .admin_tree .tree_item:hover { background: #fbf3eb; }
+.path-admin .adminsearchform, #page-admin-search .adminsearchform {
+    padding: .8rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: #fff;
+}
+.path-admin .plugincheckwrapper, .path-admin .environmenttable,
+.path-admin .adminwarning, .path-admin .adminerror {
+    border-radius: .9rem;
+}
+.path-backup #region-main .backup-restore, .path-backup #region-main .backup_progress,
+.path-backup #region-main .restore_progress {
+    padding: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-enrol #region-main .generalbox, .path-enrol #region-main .enrolmenticons,
+.path-enrol #region-main .box { border-radius: var(--iw-radius-lg); }
+
+/* Files, repositories and private storage. */
+.path-user .filemanager, .path-files .filemanager,
+.path-repository .filemanager, .path-user .filemanager-container {
+    padding: .8rem;
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.filemanager .fp-navbar, .filepicker .fp-navbar { border-radius: .65rem; }
+.filemanager .fp-content, .filepicker .fp-content { background: #fbfdfc; }
+.filemanager .fp-iconview .fp-file, .filemanager .fp-treeview .fp-file { border-radius: .7rem; }
+.filemanager .fp-iconview .fp-file:hover, .filemanager .fp-treeview .fp-file:hover { background: #edf6f1; }
+
+/* Badges, competencies and learning plans — achievement surfaces. */
+.path-badges #region-main .badgeinfo,
+.path-competency #region-main .competency-summary,
+.path-admin-tool-lp #region-main .plan {
+    padding: clamp(.8rem, 2vw, 1.25rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: linear-gradient(145deg, #fff, #faf7ed);
+    box-shadow: var(--iw-card-shadow);
+}
+.path-badges .badges li { background: #fff; border: 1px solid var(--iw-line); box-shadow: var(--iw-card-shadow); }
+.path-badges .badge-image img { filter: drop-shadow(0 5px 8px rgba(110, 83, 35, .13)); }
+.path-competency .competency-tree, .path-admin-tool-lp .plan { border-radius: .9rem; }
+
+/* Search, tags, blogs and miscellaneous utility pages. */
+.path-search #region-main .search-results,
+.path-tag #region-main .taggeditems,
+.path-blog #region-main .blog_entry,
+.path-notes #region-main .notelist {
+    padding: clamp(.7rem, 1.8vw, 1.2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-search #region-main .result { border-bottom: 1px solid var(--iw-line); }
+.path-search #region-main .result:last-child { border-bottom: 0; }
+.path-tag .tagarea { border-radius: .9rem; }
+.path-notes .notelist .notelist-note { border-inline-start: .22rem solid var(--iw-saffron); }
+
+/* Forms and editors — all input families retain native Moodle semantics. */
+.mform fieldset, .settingsform fieldset, .adminsettings fieldset {
+    border-radius: .9rem;
+}
+.mform .fitem .form-control, .mform .fitem .form-select,
+.settingsform .form-control, .settingsform .form-select {
+    min-height: 2.65rem;
+}
+.mform .fitem .form-control:focus, .mform .fitem .form-select:focus,
+.settingsform .form-control:focus, .settingsform .form-select:focus { background-color: #fff; }
+.editor_atto, .tox-tinymce, .editor_tiny {
+    border: 1px solid #cbdad7 !important;
+    border-radius: .85rem !important;
+    overflow: hidden;
+}
+.editor_atto_toolbar, .tox .tox-toolbar, .tox .tox-toolbar__overflow,
+.tox .tox-toolbar__primary { background: #f2f7f4 !important; }
+.form-filemanager, .form-filemanager + .form-description { max-width: 100%; }
+
+/* Responsive refinements: no horizontal squeeze and no hidden controls. */
+@media (max-width: 991.98px) {
+    .userprofile .profile_tree { grid-template-columns: minmax(0, 1fr); }
+    #page-admin-user #region-main .userlist,
+    #page-user-index #region-main .userlist,
+    #page-user-index #region-main #participantsform { padding: .65rem; }
+    #page-admin-user .userlist table, #page-user-index .userlist table,
+    #page-user-index #participantsform table { min-width: 42rem; }
+    .path-grade .gradeparent, .path-grade .user-grade { overflow-x: auto; }
+    .path-calendar .maincalendar .calendarmonth td { min-height: 3.5rem; }
+}
+@media (max-width: 767.98px) {
+    #page-header { padding-inline: .2rem; }
+    #page-header::after { margin-top: .55rem; }
+    #page.drawers .main-inner { border-radius: .85rem; }
+    #page-user-profile .userprofile, #page-user-view .userprofile,
+    .pagelayout-mypublic .userprofile { padding: .75rem; }
+    #page-user-profile .userprofile .page-context-header,
+    #page-user-view .userprofile .page-context-header,
+    .pagelayout-mypublic .userprofile .page-context-header { margin: -.2rem -.2rem .8rem; }
+    .path-calendar #region-main .maincalendar { padding: .4rem; }
+    .path-calendar .calendarmonth th { font-size: .72rem; }
+    .path-calendar .calendarmonth td { padding: .15rem; min-height: 2.8rem; }
+    .path-calendar .calendarmonth .eventname { font-size: .68rem; }
+    .path-message .message-app .message.send,
+    .path-message .message-app .message.received { max-width: 94%; }
+    .path-mod-quiz .que .formulation { padding: .8rem; }
+    .path-admin #region-main .settingsform,
+    .path-admin #region-main .adminsettings { padding: .55rem; }
+    .path-admin #region-main .settingsform .form-item,
+    .path-admin #region-main .adminsettings .form-item { padding: .75rem .45rem; }
+    .generaltable, .table { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .course-content .activity-item, .path-mod .activity-navigation .btn,
+    .path-message .message-app .message { transition: none !important; }
+}
+@media print {
+    #page.drawers { background: #fff !important; }
+    #page.drawers .main-inner, #region-main, .userprofile,
+    .path-calendar #region-main .maincalendar { box-shadow: none !important; }
+    #page-header::after { display: none; }
+}
+
+/* Extended administration: roles, cohorts, groups, enrolment and user actions. */
+#page-admin-roles-assign #region-main,
+#page-admin-roles-define #region-main,
+#page-admin-cohort-index #region-main,
+#page-group-index #region-main,
+#page-enrol-users #region-main,
+#page-enrol-instances #region-main {
+    min-width: 0;
+}
+#page-admin-roles-assign #region-main .generaltable,
+#page-admin-roles-define #region-main .generaltable,
+#page-admin-cohort-index #region-main .generaltable,
+#page-group-index #region-main .generaltable,
+#page-enrol-users #region-main .generaltable {
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+#page-admin-roles-assign #region-main .mform,
+#page-admin-roles-define #region-main .mform,
+#page-admin-cohort-index #region-main .mform,
+#page-group-index #region-main .mform,
+#page-enrol-users #region-main .mform {
+    padding: .9rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: #fff;
+}
+#page-admin-roles-assign .generaltable tbody tr:hover,
+#page-admin-roles-define .generaltable tbody tr:hover,
+#page-admin-cohort-index .generaltable tbody tr:hover,
+#page-group-index .generaltable tbody tr:hover,
+#page-enrol-users .generaltable tbody tr:hover { background: #f4f8f6; }
+#page-admin-user #region-main .userlist .initialbar,
+#page-user-index #region-main .initialbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin-block: .75rem;
+}
+#page-admin-user #region-main .userlist .initialbar a,
+#page-user-index #region-main .initialbar a {
+    min-width: 2rem;
+    padding: .35rem .5rem;
+    border-radius: .5rem;
+    text-align: center;
+    background: #f1f6f3;
+}
+#page-admin-user #region-main .userlist .initialbar a:hover,
+#page-user-index #region-main .initialbar a:hover { background: #dcefe7; }
+#page-admin-user #region-main .userlist .paging,
+#page-user-index #region-main .userlist .paging { padding-top: .8rem; }
+
+/* Course participants and enrolment selection. */
+#page-user-index #region-main .userlist .singleselect select,
+#page-enrol-users #region-main .singleselect select { max-width: 100%; }
+#page-user-index #region-main .userlist .userpicture,
+#page-enrol-users #region-main .userpicture { vertical-align: middle; }
+#page-enrol-users #region-main .enrolusersbutton,
+#page-enrol-users #region-main .enrolmenticons { margin-block: .75rem; }
+#page-enrol-users #region-main .enrolusersbutton .btn { border-radius: 2rem; }
+
+/* Course completion, activity completion and competencies. */
+.path-course .completionprogress, .path-course .progress { border-radius: 2rem; overflow: hidden; }
+.path-course .completionprogress .progress-bar, .path-course .progress .progress-bar { border-radius: 2rem; }
+.path-course #region-main .completionprogress { background: #e7f0eb; }
+.path-report .completionprogress, .path-report .progress { border-radius: 2rem; }
+.path-competency .competencytree, .path-competency .competencyframework,
+.path-admin-tool-lp .userplans, .path-admin-tool-lp .plan { background: #fff; }
+.path-competency .competencytree .competency, .path-admin-tool-lp .plan .course { border-radius: .8rem; }
+
+/* Question bank and quiz authoring: dense tools get a calm workbench. */
+.path-question #region-main .questionbank,
+.path-mod-qbank #region-main .questionbank,
+.path-question #region-main .questionbankform,
+.path-mod-qbank #region-main .questionbankform {
+    padding: .75rem;
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-lg);
+    background: #fff;
+    box-shadow: var(--iw-card-shadow);
+}
+.path-question .questionbank .categoryquestions,
+.path-mod-qbank .questionbank .categoryquestions { border-radius: .8rem; }
+.path-question .questionbank .questionrow:hover,
+.path-mod-qbank .questionbank .questionrow:hover { background: #fcf4ee; }
+.path-question .questionbank .questiontext,
+.path-mod-qbank .questionbank .questiontext { line-height: 1.8; }
+.path-mod-quiz .quizquestionlist .activity { border-radius: .7rem; }
+
+/* Reports and logs: filter controls should read as a toolbar. */
+.path-report #region-main .reportbuilder-filters,
+.path-reportbuilder #region-main .reportbuilder-filters,
+.path-admin #region-main .reportbuilder-filters,
+.path-report #region-main .reportselector,
+.path-report #region-main .reportlog {
+    padding: .8rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: #fff;
+}
+.path-report #region-main .reportbuilder-filters .form-group,
+.path-reportbuilder #region-main .reportbuilder-filters .form-group { margin-bottom: .6rem; }
+.path-report #region-main .reportlog table,
+.path-reportbuilder #region-main .reportbuilder-report table { min-width: 40rem; }
+
+/* Login, logout, maintenance, access denied and error pages. */
+.pagelayout-login #page, .pagelayout-maintenance #page,
+.pagelayout-embedded #page, body#page-login-index #page {
+    background-color: #edf3f1;
+}
+.pagelayout-maintenance #region-main,
+.pagelayout-embedded #region-main {
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: var(--iw-radius-xl);
+    background: #fff;
+    box-shadow: var(--iw-soft-shadow);
+}
+.pagelayout-maintenance #region-main .alert,
+.pagelayout-embedded #region-main .alert { border-inline-start: .25rem solid var(--iw-copper); }
+.path-admin .alert, .path-mod .alert, .path-user .alert { overflow-wrap: anywhere; }
+
+/* Moodle's generic blocks and empty states, used across many otherwise unique pages. */
+.block .block-cards .course-card,
+.block .block-cards .dashboard-card,
+.block .block .card,
+.block .list-group-item {
+    border-color: var(--iw-line);
+}
+.block .block-controls .dropdown-toggle { border-radius: 50%; }
+.block .empty-placeholder, .block .noevents, .block .content .no-overflow {
+    border-radius: .85rem;
+}
+.block .block-cards .course-card:hover,
+.block .block-cards .dashboard-card:hover { box-shadow: var(--iw-soft-shadow); }
+
+/* Additional RTL polish: mixed-direction IDs, emails, URLs and code stay legible. */
+[dir="rtl"] .path-admin code, [dir="rtl"] .path-admin .form-shortname,
+[dir="rtl"] .path-user .email, [dir="rtl"] .path-user .phone,
+[dir="rtl"] .path-course .idnumber {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+[dir="rtl"] .path-grade .gradeparent,
+[dir="rtl"] .path-report .generaltable { text-align: start; }
+
+/* Dark appearance support for the page-specific surfaces when the workspace switch is active. */
+body.fv-night {
+    #page.drawers {
+        background-color: #0c202e;
+        background-image: radial-gradient(circle at 1px 1px, rgba(174, 218, 210, .055) 1px, transparent 1.2px);
+    }
+    #page-header h1, #page-header .h1 { color: #eaf4f5; }
+    #page-header::after { opacity: .7; }
+    #page-admin-user #region-main .userlist,
+    #page-user-index #region-main .userlist,
+    #page-user-index #region-main #participantsform,
+    #page-user-profile .userprofile, #page-user-view .userprofile,
+    .pagelayout-mypublic .userprofile,
+    #page-user-preferences #region-main .card,
+    #page-course-index-category #region-main > .course_category_tree,
+    #page-course-index #region-main > .course_category_tree,
+    #page-course-search #region-main .courses,
+    #page-course-management #region-main .coursecat-management,
+    #page-course-edit #region-main .mform,
+    #page-course-editcategory #region-main .mform,
+    .path-calendar #region-main .maincalendar,
+    .path-message #region-main .message-app,
+    .path-message #region-main .notification-area,
+    .path-admin #region-main .settingsform,
+    .path-admin #region-main .adminsettings,
+    #page-admin-search #region-main .tab-content,
+    .path-grade .gradeparent, .path-grade .user-grade,
+    .path-report .generaltable, .path-reportbuilder .reportbuilder-report,
+    .path-backup #region-main .backup-restore,
+    .path-badges #region-main .badgeinfo,
+    .path-competency #region-main .competency-summary {
+        color: #e7f0f3;
+        background: #162f40;
+        border-color: #395669;
+    }
+    .userprofile .profile_tree .node_category,
+    #page-user-profile .userprofile .page-context-header,
+    #page-user-view .userprofile .page-context-header,
+    .path-mod #region-main > .activity-header,
+    .path-mod #region-main > .box.generalbox,
+    .path-mod #region-main > .mod_introbox,
+    .path-mod-quiz #region-main .quizattempt,
+    .path-mod-quiz #region-main .quizreviewsummary,
+    .path-mod-quiz #region-main .quizattemptsummary,
+    #page-admin-roles-assign #region-main .generaltable,
+    #page-admin-roles-define #region-main .generaltable,
+    #page-admin-cohort-index #region-main .generaltable,
+    #page-group-index #region-main .generaltable,
+    #page-enrol-users #region-main .generaltable {
+        color: #e7f0f3;
+        background: #162f40;
+        border-color: #395669;
+    }
+    .path-admin .form-item .form-label,
+    .path-grade .gradeparent .gradeitemheader,
+    .path-user .profile_tree .contentnode dt { color: #d3e2e8; }
+    .path-calendar .maincalendar .calendar-controls,
+    .path-calendar .calendarmonth th,
+    .path-admin #region-main .settingsform .form-item,
+    .path-admin #region-main .adminsettings .form-item { background: #1b394b; }
+    .path-mod-quiz .que .formulation { background: #243a47; }
+    .path-message .message-app [data-region="content-message-container"] { background: #102837; }
+    .path-message .message-app .message.send:not(.selected) { background: #21483f; color: #eff8f5; }
+    .path-message .message-app .message.received:not(.selected) { background: #2b3a4b; color: #edf3f8; }
+    .course-content .course-section .section-item,
+    .course-content .activity-item,
+    #page-course-index-category .course_category_tree .category > .info,
+    #page-course-index .course_category_tree .category > .info { background: #162f40; color: #e7f0f3; }
+    .course-content .activity-item .activityname a,
+    .path-course .coursebox .coursename a { color: #a9e3d6; }
+    .path-calendar .calendarmonth td.today { background: #3a2f47; }
+    .path-calendar .calendarmonth .eventname { background: #3c3048; }
+    .path-admin #region-main .settingsform .form-item,
+    .path-admin #region-main .adminsettings .form-item { border-color: #395669; }
+}
+
+
+/* ========================================================================
+   IWAN 3.2 — Bespoke visual layer
+   Presentation only: no DOM replacement, form behavior, routes, permissions,
+   Moodle APIs or application logic are changed by this stylesheet.
+   ======================================================================== */
+
+body {
+    --iw-card: #ffffff;
+    --iw-card-soft: #f7faf8;
+    --iw-hero: #12394b;
+    --iw-hero-2: #17666a;
+    --iw-hero-line: rgba(165, 220, 207, .35);
+    --iw-gold: #efc47e;
+    --iw-art-opacity: .98;
+    --iw-page-shadow: 0 18px 48px rgba(18, 53, 67, .075);
+    --iw-focus: #087c74;
+}
+body.fv-night {
+    --iw-card: #183547;
+    --iw-card-soft: #1d4050;
+    --iw-hero: #102b3b;
+    --iw-hero-2: #15555c;
+    --iw-hero-line: rgba(165, 220, 207, .28);
+    --iw-gold: #f2c77f;
+    --iw-page-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+    --iw-focus: #9be0ce;
+}
+
+/* Section banners become illustrated editorial headers, not repeated text strips. */
+.iw-section { margin-block: .15rem 1.25rem; }
+.iw-section {
+    position: relative;
+    z-index: 20;
+}
+.iw-section .iw-band {
+    min-height: 9.2rem;
+    padding: 1.25rem clamp(1.15rem, 2.4vw, 2rem);
+    overflow: visible;
+    isolation: isolate;
+    border: 1px solid var(--iw-hero-line);
+    border-radius: 1.35rem;
+    background:
+        radial-gradient(circle at 16% 115%, rgba(239,196,126,.18), transparent 34%),
+        linear-gradient(112deg, var(--iw-hero), var(--iw-hero-2));
+    box-shadow: 0 14px 34px rgba(10, 48, 62, .14);
+}
+.iw-section .iw-band::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .24;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 1 47 24 24 47 1 24Z M24 10 38 24 24 38 10 24Z' fill='none' stroke='%239be0ce' stroke-width='.8'/%3E%3C/svg%3E");
+    background-size: 42px 42px;
+    mask-image: linear-gradient(90deg, black, transparent 82%);
+}
+.iw-section .iw-band::before,
+.iw-section .iw-band::after { border-radius: inherit; }
+.iw-section .iw-band::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-block: 0;
+    inset-inline-end: 17%;
+    width: min(38%, 430px);
+    min-width: 190px;
+    background-image: var(--iw-banner-art, url([[pix:theme|art-courses]]));
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center bottom;
+    opacity: var(--iw-art-opacity);
+    pointer-events: none;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .12));
+}
+.iw-section .iw-sky { display: none; }
+.iw-section .iw-mark { z-index: 2; padding-inline-start: .25rem; }
+.iw-section .iw-mark span { color: #bfe9dd; letter-spacing: .01em; }
+.iw-section .iw-mark strong { font-size: clamp(1.22rem, 1.9vw, 1.65rem); line-height: 1.6; }
+.iw-section .iw-controls { z-index: 3; }
+.iw-section .iw-controls .iw-find > button,
+.iw-section .iw-shortcuts summary {
+    min-height: 2.9rem;
+    padding: .62rem 1rem;
+    border-radius: .82rem;
+    background: rgba(12, 47, 62, .72);
+    border-color: rgba(186, 230, 219, .52);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .1);
+    backdrop-filter: blur(8px);
+}
+.iw-section .iw-shortcuts summary:hover,
+.iw-section .iw-controls .iw-find > button:hover { background: var(--iw-gold); color: #143347; border-color: var(--iw-gold); }
+.iw-section .iw-shortcuts[open] summary {
+    color: #143347;
+    background: var(--iw-gold);
+    border-color: var(--iw-gold);
+}
+.iw-section .iw-shortcuts nav {
+    z-index: 1035;
+    max-width: min(96vw, 33rem);
+    background: var(--iw-card, #fff);
+    color: var(--iw-ink, #143347);
+}
+.iw-section .iw-shortcuts nav a { text-decoration: none; }
+.iw-section .iw-shortcuts nav a:focus-visible {
+    outline: 2px solid var(--iw-focus, #087c74);
+    outline-offset: 2px;
+}
+
+/* Every navigation area receives its own original illustration. */
+.iw-section[data-iwan="adminarea"] { --iw-banner-art: url([[pix:theme|art-admin]]); }
+.iw-section[data-iwan="register"] { --iw-banner-art: url([[pix:theme|art-users]]); }
+.iw-section[data-iwan="cataloglink"] { --iw-banner-art: url([[pix:theme|art-courses]]); }
+.iw-section[data-iwan="insights"] { --iw-banner-art: url([[pix:theme|art-reports]]); }
+.iw-section[data-iwan="record"] { --iw-banner-art: url([[pix:theme|art-gradebook]]); }
+.iw-section[data-iwan="evaluation"],
+.iw-section[data-iwan="questionbank"] { --iw-banner-art: url([[pix:theme|art-assessment]]); }
+.iw-section[data-iwan="community"] { --iw-banner-art: url([[pix:theme|art-forum]]); }
+.iw-section[data-iwan="reading"] { --iw-banner-art: url([[pix:theme|art-reading]]); }
+.iw-section[data-iwan="live"] { --iw-banner-art: url([[pix:theme|art-live]]); }
+.iw-section[data-iwan="schedule"] { --iw-banner-art: url([[pix:theme|art-calendar]]); }
+.iw-section[data-iwan="alerts"] { --iw-banner-art: url([[pix:theme|art-notifications]]); }
+.iw-section[data-iwan="inbox"] { --iw-banner-art: url([[pix:theme|art-inbox]]); }
+.iw-section[data-iwan="archive"] { --iw-banner-art: url([[pix:theme|art-files]]); }
+.iw-section[data-iwan="achieve"] { --iw-banner-art: url([[pix:theme|art-achievements]]); }
+.iw-section[data-iwan="account"] { --iw-banner-art: url([[pix:theme|art-profile]]); }
+.iw-section[data-iwan="searcharea"] { --iw-banner-art: url([[pix:theme|art-search]]); }
+.iw-section[data-iwan="learn"] { --iw-banner-art: url([[pix:theme|art-courses]]); }
+
+/* Page-level art variations.
+ * Set the variable on .iw-section itself: the section's data-iwan selector has
+ * higher specificity than a variable inherited from body, so body-only values
+ * were silently overridden by the generic area artwork.
+ */
+body.path-admin .iw-section,
+body[id^="page-admin-setting-"] .iw-section { --iw-banner-art: url([[pix:theme|art-admin]]); --iw-page-accent: #d6a45e; }
+body#page-admin-setting-ai .iw-section { --iw-banner-art: url([[pix:theme|art-ai]]); --iw-page-accent: #65c5b0; }
+body#page-admin-search .iw-section { --iw-banner-art: url([[pix:theme|art-admin]]); --iw-page-accent: #d6a45e; }
+
+body#page-admin-user .iw-section { --iw-banner-art: url([[pix:theme|art-users]]); --iw-page-accent: #5daea0; }
+body#page-user-index .iw-section { --iw-banner-art: url([[pix:theme|art-participants]]); --iw-page-accent: #5daea0; }
+body#page-user-profile .iw-section,
+body#page-user-view .iw-section { --iw-banner-art: url([[pix:theme|art-profile]]); --iw-page-accent: #b77c98; }
+body#page-user-edit .iw-section,
+body#page-user-editadvanced .iw-section { --iw-banner-art: url([[pix:theme|art-profile-edit]]); --iw-page-accent: #d49b69; }
+body#page-user-preferences .iw-section { --iw-banner-art: url([[pix:theme|art-settings]]); --iw-page-accent: #d6a45e; }
+body#page-user-files .iw-section { --iw-banner-art: url([[pix:theme|art-files]]); --iw-page-accent: #d6a45e; }
+
+body#page-course-index .iw-section,
+body#page-course-search .iw-section { --iw-banner-art: url([[pix:theme|art-courses]]); --iw-page-accent: #83b98e; }
+body#page-course-index-category .iw-section { --iw-banner-art: url([[pix:theme|art-category]]); --iw-page-accent: #83b98e; }
+body#page-course-management .iw-section { --iw-banner-art: url([[pix:theme|art-course-management]]); --iw-page-accent: #83b98e; }
+body#page-course-edit .iw-section,
+body#page-course-editcategory .iw-section { --iw-banner-art: url([[pix:theme|art-course-edit]]); --iw-page-accent: #d6a45e; }
+body#page-course-view .iw-section { --iw-banner-art: url([[pix:theme|art-reading]]); --iw-page-accent: #83b98e; }
+
+body#page-grade-report-grader-index .iw-section { --iw-banner-art: url([[pix:theme|art-gradebook]]); --iw-page-accent: #7d9bd0; }
+body#page-grade-report-user-index .iw-section { --iw-banner-art: url([[pix:theme|art-reportcard]]); --iw-page-accent: #7d9bd0; }
+body.path-grade .iw-section { --iw-banner-art: url([[pix:theme|art-gradebook]]); --iw-page-accent: #7d9bd0; }
+body.path-report .iw-section,
+body.path-reportbuilder .iw-section { --iw-banner-art: url([[pix:theme|art-reports]]); --iw-page-accent: #7d9bd0; }
+
+body#page-mod-quiz-view .iw-section,
+body#page-mod-quiz-summary .iw-section { --iw-banner-art: url([[pix:theme|art-assessment]]); --iw-page-accent: #d98a70; }
+body#page-mod-quiz-attempt .iw-section,
+body#page-mod-quiz-review .iw-section { --iw-banner-art: url([[pix:theme|art-exam]]); --iw-page-accent: #d98a70; }
+body.path-mod-quiz .iw-section { --iw-banner-art: url([[pix:theme|art-exam]]); --iw-page-accent: #d98a70; }
+body#page-mod-assign-view .iw-section { --iw-banner-art: url([[pix:theme|art-assessment]]); --iw-page-accent: #d98a70; }
+body#page-mod-assign-grader .iw-section { --iw-banner-art: url([[pix:theme|art-gradebook]]); --iw-page-accent: #d98a70; }
+body.path-question .iw-section,
+body.path-mod-qbank .iw-section { --iw-banner-art: url([[pix:theme|art-assessment]]); --iw-page-accent: #d98a70; }
+
+body#page-calendar-view .iw-section,
+body#page-calendar-event .iw-section,
+body.path-calendar .iw-section { --iw-banner-art: url([[pix:theme|art-calendar]]); --iw-page-accent: #b77c98; }
+body#page-message-index .iw-section,
+body#page-message-discussion .iw-section,
+body.path-message .iw-section { --iw-banner-art: url([[pix:theme|art-inbox]]); --iw-page-accent: #b77c98; }
+body#page-message-output-popup-notifications .iw-section { --iw-banner-art: url([[pix:theme|art-notifications]]); --iw-page-accent: #b77c98; }
+body#page-mod-forum-view .iw-section,
+body#page-mod-forum-discuss .iw-section,
+body.path-mod-forum .iw-section { --iw-banner-art: url([[pix:theme|art-forum]]); --iw-page-accent: #b77c98; }
+
+body.path-badges .iw-section { --iw-banner-art: url([[pix:theme|art-achievements]]); --iw-page-accent: #d2b46d; }
+body.path-competency .iw-section,
+body.path-admin-tool-lp .iw-section { --iw-banner-art: url([[pix:theme|art-reportcard]]); --iw-page-accent: #d2b46d; }
+body.path-search .iw-section { --iw-banner-art: url([[pix:theme|art-search]]); --iw-page-accent: #5daea0; }
+body.path-backup .iw-section,
+body.path-files .iw-section,
+body.path-repository .iw-section { --iw-banner-art: url([[pix:theme|art-files]]); --iw-page-accent: #d6a45e; }
+body.path-enrol .iw-section,
+body#page-admin-cohort-index .iw-section,
+body#page-group-index .iw-section { --iw-banner-art: url([[pix:theme|art-community]]); --iw-page-accent: #5daea0; }
+
+/* Page canvas and title hierarchy. Dashboard layout is deliberately excluded. */
+body:not(.pagelayout-mydashboard) #page.drawers {
+    background-color: #f1f5f4;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(20, 77, 77, .035) 1px, transparent 1.2px),
+        linear-gradient(135deg, rgba(232, 184, 109, .045), transparent 38%);
+    background-size: 20px 20px, auto;
+}
+body.fv-night:not(.pagelayout-mydashboard) #page.drawers {
+    background-color: #0c202e;
+    background-image: radial-gradient(circle at 1px 1px, rgba(174, 218, 210, .045) 1px, transparent 1.2px);
+}
+body:not(.pagelayout-mydashboard) #page.drawers .main-inner {
+    border: 1px solid rgba(208, 222, 220, .72);
+    border-radius: 1.4rem;
+    box-shadow: var(--iw-page-shadow);
+    background: rgba(255,255,255,.62);
+    padding: clamp(.8rem, 1.8vw, 1.4rem);
+}
+body.fv-night:not(.pagelayout-mydashboard) #page.drawers .main-inner {
+    border-color: rgba(93, 135, 151, .35);
+    background: rgba(13, 35, 49, .72);
+}
+body:not(.pagelayout-mydashboard) #page-header { padding: .25rem .25rem .8rem; }
+body:not(.pagelayout-mydashboard) #page-header h1,
+body:not(.pagelayout-mydashboard) #page-header .h1 {
+    color: var(--iw-ink);
+    font-weight: 800;
+    letter-spacing: -.025em;
+}
+body:not(.pagelayout-mydashboard) #page-header::after {
+    width: 5.2rem;
+    height: .24rem;
+    border-radius: 2rem;
+    background: linear-gradient(90deg, var(--iw-page-accent, #247c76), #e9bd73, #8ecfc0);
+}
+body.fv-night:not(.pagelayout-mydashboard) #page-header h1,
+body.fv-night:not(.pagelayout-mydashboard) #page-header .h1 { color: #edf6fa; }
+
+/* Reusable but richly varied surfaces. These are styling-only wrappers. */
+body:not(.pagelayout-mydashboard) #region-main > .card,
+body:not(.pagelayout-mydashboard) #region-main > .box,
+body:not(.pagelayout-mydashboard) #region-main > .generalbox,
+body:not(.pagelayout-mydashboard) #region-main > .no-overflow,
+body:not(.pagelayout-mydashboard) #region-main > .adminsettings,
+body:not(.pagelayout-mydashboard) #region-main > .settingsform {
+    border: 1px solid var(--iw-line);
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+body:not(.pagelayout-mydashboard) #region-main .card-header {
+    border-bottom-color: var(--iw-line);
+    background: linear-gradient(110deg, var(--iw-card-soft), var(--iw-card));
+    color: var(--iw-ink);
+}
+body:not(.pagelayout-mydashboard) #region-main .card-body { color: var(--iw-ink); }
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .card,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .box,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .generalbox,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .no-overflow,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .adminsettings,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .settingsform {
+    background: var(--iw-card);
+    border-color: var(--iw-line);
+    color: var(--iw-ink);
+}
+
+
+/* Admin category pages (admin/category.php): headings, plugin groups and settings cards.
+ * These are visual wrappers only; Moodle keeps the original form fields and submit flow.
+ */
+body.path-admin[id^="page-admin-setting-"] #region-main > h2,
+body.path-admin[id^="page-admin-setting-"] #region-main h2 {
+    color: var(--iw-ink);
+    font-weight: 850;
+    letter-spacing: -.025em;
+    line-height: 1.55;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main h3 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 3.35rem;
+    margin: 1.2rem 0 .75rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--iw-line);
+    border-inline-start: .28rem solid var(--iw-page-accent, #d6a45e);
+    border-radius: .85rem;
+    background: linear-gradient(110deg, var(--iw-card-soft), var(--iw-card));
+    color: var(--iw-ink);
+    font-size: 1.06rem;
+    font-weight: 800;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main h3 > a {
+    color: var(--iw-sea);
+    text-decoration: none;
+    text-underline-offset: .2em;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main h3 > a:hover {
+    color: var(--iw-ink);
+    text-decoration: underline;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings {
+    padding: clamp(.8rem, 1.8vw, 1.35rem);
+    margin-block: .75rem 1.2rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1.1rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-item {
+    padding: clamp(.8rem, 1.5vw, 1.1rem);
+    margin-block: .55rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .85rem;
+    background: var(--iw-card-soft);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-item:hover,
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-item:focus-within {
+    border-color: #8bc7b9;
+    box-shadow: 0 5px 16px rgba(18,74,78,.055);
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-label {
+    color: var(--iw-ink);
+    font-weight: 800;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-description,
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-text {
+    max-width: 75ch;
+    color: var(--iw-dim);
+    line-height: 1.9;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-setting {
+    min-width: 0;
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .65rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--iw-line);
+}
+body.path-admin[id^="page-admin-setting-"] #region-main .form-buttons .btn {
+    min-height: 2.8rem;
+    padding-inline: 1.15rem;
+    border-radius: .8rem;
+}
+body.fv-night.path-admin[id^="page-admin-setting-"] #region-main h3,
+body.fv-night.path-admin[id^="page-admin-setting-"] #region-main .adminsettings,
+body.fv-night.path-admin[id^="page-admin-setting-"] #region-main .adminsettings .form-item {
+    color: var(--iw-ink);
+    background: var(--iw-card-soft);
+    border-color: var(--iw-line);
+}
+
+/* Site administration navigation.
+ * Moodle's More menu measures and relocates its own tabs with JavaScript.
+ * Do not turn its internal .nav-tabs list into a scrolling flex container:
+ * that breaks the overflow menu and creates the large blank More panel.
+ */
+#page-admin-search .secondary-navigation,
+.path-admin .secondary-navigation { margin-block: .6rem 1.15rem; }
+.path-admin .secondary-navigation .moremenu {
+    min-width: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+}
+#page-admin-search .secondary-navigation .moremenu .nav-link,
+.path-admin .secondary-navigation .moremenu .nav-link {
+    margin: .16rem .12rem;
+    padding: .68rem .95rem;
+    border: 1px solid transparent;
+    border-radius: .78rem;
+    color: var(--iw-dim);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+#page-admin-search .secondary-navigation .moremenu .nav-link:hover,
+.path-admin .secondary-navigation .moremenu .nav-link:hover {
+    color: var(--iw-sea);
+    background: var(--iw-mint);
+    border-color: var(--iw-line);
+}
+#page-admin-search .secondary-navigation .moremenu .nav-link.active,
+.path-admin .secondary-navigation .moremenu .nav-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, #12394b, #176b69);
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(8,77,77,.16);
+}
+.path-admin .secondary-navigation .moremenu .dropdown-menu {
+    min-width: 13rem;
+    max-width: min(90vw, 24rem);
+    max-height: min(60vh, 26rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: .45rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.path-admin .secondary-navigation .moremenu .dropdown-item {
+    display: flex;
+    align-items: center;
+    min-height: 2.7rem;
+    padding: .65rem .8rem;
+    border-radius: .65rem;
+    color: var(--iw-ink);
+    white-space: normal;
+    line-height: 1.6;
+}
+.path-admin .secondary-navigation .moremenu .dropdown-item:hover,
+.path-admin .secondary-navigation .moremenu .dropdown-item:focus {
+    color: var(--iw-sea);
+    background: var(--iw-mint);
+}
+#page-admin-search #region-main .tab-content,
+#page-admin-search #region-main .adminsearchresults {
+    padding: clamp(.8rem, 1.7vw, 1.35rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.25rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-admin-search #region-main .tab-content > .tab-pane { padding: .15rem; }
+#page-admin-search #region-main h2,
+#page-admin-search #region-main h3,
+.path-admin #region-main .adminsettings h3,
+.path-admin #region-main .settingsform h3 {
+    color: var(--iw-ink);
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+#page-admin-search #region-main .admin_category,
+#page-admin-search #region-main .admin_settingpage,
+#page-admin-search #region-main .admin_externalpage,
+#page-admin-search #region-main .adminlink,
+#page-admin-search #region-main .admin_tree .admin_category {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem;
+    min-height: 4.1rem;
+    margin-block: .55rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: linear-gradient(115deg, var(--iw-card-soft), var(--iw-card));
+    color: var(--iw-ink);
+    box-shadow: 0 4px 13px rgba(18,54,72,.035);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+#page-admin-search #region-main .admin_category:hover,
+#page-admin-search #region-main .admin_settingpage:hover,
+#page-admin-search #region-main .admin_externalpage:hover,
+#page-admin-search #region-main .adminlink:hover {
+    border-color: #8bc7b9;
+    box-shadow: 0 10px 24px rgba(18,74,78,.09);
+    transform: translateY(-2px);
+}
+#page-admin-search #region-main .admin_category a,
+#page-admin-search #region-main .admin_settingpage a,
+#page-admin-search #region-main .admin_externalpage a,
+#page-admin-search #region-main .adminlink a { color: var(--iw-sea); font-weight: 700; }
+#page-admin-search #region-main .admin_category::before,
+#page-admin-search #region-main .admin_settingpage::before,
+#page-admin-search #region-main .admin_externalpage::before {
+    content: "";
+    flex: 0 0 .28rem;
+    align-self: stretch;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, #e8bb73, #5bb6a5);
+    order: 2;
+}
+#page-admin-search #region-main .admin_category > *,
+#page-admin-search #region-main .admin_settingpage > *,
+#page-admin-search #region-main .admin_externalpage > * { min-width: 0; }
+.path-admin #region-main .settingsform,
+.path-admin #region-main .adminsettings {
+    padding: clamp(.8rem, 1.8vw, 1.4rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.path-admin #region-main .settingsform .form-item,
+.path-admin #region-main .adminsettings .form-item {
+    padding: .95rem;
+    margin-block: .55rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .85rem;
+    background: var(--iw-card-soft);
+}
+.path-admin #region-main .settingsform .form-item:hover,
+.path-admin #region-main .adminsettings .form-item:hover { border-color: #8bc7b9; }
+.path-admin #region-main .form-item .form-label { color: var(--iw-ink); font-weight: 700; }
+.path-admin #region-main .form-item .form-description,
+.path-admin #region-main .form-item .form-text { color: var(--iw-dim); line-height: 1.85; }
+
+/* Users: directory, bulk operations, participants, profile and account preferences. */
+#page-admin-user #region-main .userlist,
+#page-user-index #region-main #participantsform,
+#page-user-index #region-main .userlist {
+    padding: clamp(.8rem, 1.8vw, 1.4rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.25rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-admin-user #region-main .userlist .mform,
+#page-user-index #region-main #participantsform .mform {
+    padding: .9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    background: var(--iw-card-soft);
+}
+#page-admin-user .userlist table,
+#page-user-index #participantsform table,
+#page-user-index .userlist table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--iw-line);
+    border-radius: 1rem;
+    background: var(--iw-card);
+}
+#page-admin-user .userlist table thead th,
+#page-user-index #participantsform table thead th,
+#page-user-index .userlist table thead th {
+    padding: 1rem .85rem;
+    background: linear-gradient(120deg, #e8f2ef, #f8f6ef);
+    color: #214b5b;
+    border-bottom: 1px solid #c8dcd7;
+    font-weight: 800;
+    white-space: nowrap;
+}
+#page-admin-user .userlist table tbody td,
+#page-user-index #participantsform table tbody td,
+#page-user-index .userlist table tbody td { padding: .9rem .85rem; border-color: var(--iw-line); vertical-align: middle; }
+#page-admin-user .userlist table tbody tr:nth-child(even),
+#page-user-index #participantsform table tbody tr:nth-child(even) { background: var(--iw-card-soft); }
+#page-admin-user .userlist table tbody tr:hover,
+#page-user-index #participantsform table tbody tr:hover { background: var(--iw-mint); }
+#page-admin-user .userlist .userpicture,
+#page-user-index .userlist .userpicture,
+#page-user-index #participantsform .userpicture { width: 2.65rem; height: 2.65rem; border: 3px solid var(--iw-card); box-shadow: 0 0 0 2px #a8d9cb; }
+#page-admin-user .userlist .lastaccess,
+#page-user-index #participantsform .lastaccess { color: var(--iw-dim); font-size: .88rem; }
+#page-admin-user .userlist .action-menu .dropdown-toggle,
+#page-user-index .action-menu .dropdown-toggle { border-radius: 50%; }
+#page-user-profile .userprofile,
+#page-user-view .userprofile,
+.pagelayout-mypublic .userprofile {
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.35rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-user-profile .userprofile .page-context-header,
+#page-user-view .userprofile .page-context-header,
+.pagelayout-mypublic .userprofile .page-context-header {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem;
+    margin: -1rem -1rem 1.4rem;
+    border-radius: 1.05rem;
+    background:
+        radial-gradient(circle at 84% 15%, rgba(239,196,126,.25), transparent 26%),
+        linear-gradient(115deg, #14394b, #1d6b69);
+    color: white;
+}
+#page-user-profile .userprofile .page-context-header::after,
+#page-user-view .userprofile .page-context-header::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block: 0;
+    width: 11rem;
+    background: url([[pix:theme|art-profile]]) center/contain no-repeat;
+    opacity: .45;
+    pointer-events: none;
+}
+#page-user-profile .userprofile .page-context-header h2,
+#page-user-view .userprofile .page-context-header h2 { color: #fff; }
+.userprofile .profile_tree { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; }
+.userprofile .profile_tree .node_category {
+    padding: 1.05rem;
+    margin: 0;
+    border: 1px solid var(--iw-line);
+    border-radius: .95rem;
+    background: var(--iw-card-soft);
+    box-shadow: none;
+}
+.userprofile .profile_tree .node_category .lead { color: var(--iw-sea); font-weight: 800; }
+#page-user-edit #region-main .mform,
+#page-user-editadvanced #region-main .mform,
+#page-user-preferences #region-main .card {
+    padding: clamp(.85rem, 2vw, 1.5rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-user-preferences #region-main .card-title { padding: 1rem; background: var(--iw-card-soft); border-radius: .8rem; }
+#page-user-preferences #region-main .card-text a { display: flex; padding: .7rem .8rem; border-radius: .7rem; }
+#page-user-preferences #region-main .card-text a:hover { background: var(--iw-mint); }
+
+/* Course discovery and course authoring: catalogue-like cards and editorial cover rhythm. */
+#page-course-index #region-main .course_category_tree,
+#page-course-index-category #region-main .course_category_tree,
+#page-course-search #region-main .courses,
+#page-course-management #region-main .coursecat-management {
+    padding: clamp(.8rem, 1.8vw, 1.4rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.25rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-course-index .course_category_tree .category > .info,
+#page-course-index-category .course_category_tree .category > .info {
+    position: relative;
+    overflow: hidden;
+    min-height: 6rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1rem;
+    background: linear-gradient(115deg, var(--iw-card-soft), var(--iw-card));
+    box-shadow: 0 7px 20px rgba(18,54,72,.045);
+}
+#page-course-index .course_category_tree .category > .info::after,
+#page-course-index-category .course_category_tree .category > .info::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: .8rem;
+    inset-block: .25rem;
+    width: 6.5rem;
+    background: url([[pix:theme|art-category]]) center/contain no-repeat;
+    opacity: .28;
+    pointer-events: none;
+}
+#page-course-management .listing,
+#page-course-management .listing .listitem { border-color: var(--iw-line); border-radius: .9rem; }
+#page-course-management .listing .listitem { margin-block: .35rem; background: var(--iw-card-soft); }
+#page-course-management .listing .listitem[data-selected="1"] > div { background: var(--iw-mint); }
+#page-course-edit #region-main .mform,
+#page-course-editcategory #region-main .mform {
+    padding: clamp(.9rem, 2vw, 1.6rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.2rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+#page-course-edit #region-main .mform fieldset,
+#page-course-editcategory #region-main .mform fieldset {
+    margin-block: .8rem;
+    padding: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .9rem;
+    background: var(--iw-card-soft);
+}
+.path-course .coursebox, .path-enrol .coursebox {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--iw-line);
+    border-radius: 1.1rem;
+    background: var(--iw-card);
+    box-shadow: 0 8px 24px rgba(18,54,72,.055);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.path-course .coursebox:hover, .path-enrol .coursebox:hover { transform: translateY(-3px); box-shadow: var(--iw-page-shadow); }
+.path-course .coursebox .content .courseimage img { border-radius: .85rem; }
+.path-course .coursebox .coursename { font-size: 1.12rem; font-weight: 800; }
+.course-content .course-section .section-item {
+    border: 1px solid var(--iw-line);
+    border-radius: 1.05rem;
+    background: var(--iw-card);
+    box-shadow: 0 5px 16px rgba(18,54,72,.035);
+}
+.course-content .course-section.current > .section-item { border-inline-start: .3rem solid #d5a45f; background: linear-gradient(110deg, var(--iw-card), var(--iw-card-soft)); }
+.course-content .activity-item { border-radius: .82rem; }
+.course-content .activity-item:hover { background: var(--iw-card-soft); }
+.activityiconcontainer { border-radius: .9rem; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+
+/* Gradebook and reporting: dense data gets a deliberate, calm workspace. */
+.path-grade #region-main .gradeparent,
+.path-grade #region-main .user-grade,
+.path-report #region-main .reporttable,
+.path-reportbuilder #region-main .reportbuilder-report {
+    padding: clamp(.6rem, 1.5vw, 1.1rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.1rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.path-grade .gradeparent .heading,
+.path-grade .gradeparent .user { font-weight: 800; }
+.path-grade .gradeparent .cell { border-color: var(--iw-line); }
+.path-grade .gradeparent .cell:focus-within { outline: 2px solid var(--iw-focus); outline-offset: -2px; }
+.path-grade .gradeparent .userpicture { border: 2px solid var(--iw-card); box-shadow: 0 0 0 2px #8ecfc0; }
+.path-grade .user-grade .courseitem { border-top: 2px solid #3c9285; }
+.path-report .chart-area,
+.path-reportbuilder .reportbuilder-report .chart-area,
+.path-grade .chart-area {
+    padding: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--iw-card-soft), var(--iw-card));
+}
+.reportbuilder-filters { padding: 1rem; border: 1px solid var(--iw-line); border-radius: 1rem; background: var(--iw-card-soft); }
+.path-report .generaltable, .path-reportbuilder .generaltable { border-radius: .85rem; overflow: hidden; }
+
+/* Assessments: question, quiz, assignment and feedback are not dashboard clones. */
+.path-mod-quiz #region-main .quizinfo,
+.path-mod-quiz #region-main .quizattemptsummary,
+.path-mod-quiz #region-main .quizreviewsummary,
+.path-mod-assign #region-main .submissionstatustable,
+.path-mod-assign #region-main .feedbacktable,
+.path-mod-assign #region-main .gradingsummary,
+.path-mod-workshop #region-main .submission-summary,
+.path-mod-feedback #region-main .feedback-item {
+    padding: 1.1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1.1rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.que .info, .que .formulation, .que .outcome, .que .comment, .que .history { border-radius: 1rem; }
+.que .info { border: 1px solid var(--iw-line); background: var(--iw-card-soft); }
+.que .formulation { border: 1px solid var(--iw-line); background: var(--iw-card); padding: 1.15rem; }
+.que .qtext { font-size: 1.06rem; line-height: 2; color: var(--iw-ink); }
+.que.multichoice .answer > div,
+.que.truefalse .answer > div,
+.path-mod-choice .choices .option {
+    padding: .8rem 1rem;
+    margin-block: .55rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .85rem;
+    background: var(--iw-card-soft);
+}
+.que.multichoice .answer > div:focus-within,
+.que.truefalse .answer > div:focus-within,
+.path-mod-choice .choices .option:focus-within { outline: 2px solid var(--iw-focus); }
+#mod_quiz_navblock .qnbutton { border-radius: .55rem; }
+#mod_quiz_navblock .qnbutton.thispage { outline: 2px solid var(--iw-focus); outline-offset: 2px; }
+.path-mod-assign .submissionstatustable th,
+.path-mod-assign .feedbacktable th { background: var(--iw-card-soft); }
+.path-question .questionbankwindow .categoryinfo,
+.path-mod-qbank .categoryinfo { padding: 1rem; border-inline-start: .28rem solid #d5a45f; border-radius: .8rem; background: var(--iw-card-soft); }
+.modchooser .option, .modchooser .optioninfo { border-radius: 1rem; }
+.modchooser .option:hover { background: var(--iw-mint); }
+
+/* Communication and time: calendar, inbox, forum, notifications. */
+.path-calendar #region-main .maincalendar,
+.path-message #region-main .message-app,
+.path-message #region-main .notification-area {
+    border: 1px solid var(--iw-line);
+    border-radius: 1.2rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+    overflow: hidden;
+}
+.path-calendar .maincalendar .calendar-controls { padding: 1rem; background: var(--iw-card-soft); }
+.path-calendar .calendarmonth { border-collapse: separate; border-spacing: 5px; }
+.path-calendar .calendarmonth th { padding: .85rem; border: 0; border-radius: .6rem; background: #e7f1ed; color: #1a4a59; }
+.path-calendar .calendarmonth td { border: 1px solid var(--iw-line); border-radius: .65rem; background: var(--iw-card); }
+.path-calendar .calendarmonth td.today { background: var(--iw-mint); box-shadow: inset 0 0 0 2px #5cae9d; }
+.path-calendar .calendarmonth .eventname { display: block; padding: .2rem .35rem; border-radius: .4rem; overflow-wrap: anywhere; }
+.path-message .message-app [data-region="content-message-container"] { background: var(--iw-card-soft); }
+.path-message .message-app .message.send:not(.selected) { background: #dff2e9; color: #183b46; border-radius: 1rem 1rem .3rem 1rem; }
+.path-message .message-app .message.received:not(.selected) { background: #edf1f5; color: #183b46; border-radius: 1rem 1rem 1rem .3rem; }
+.path-mod-forum .forumpost,
+.path-blog .forumpost {
+    padding: 1.15rem !important;
+    border: 1px solid var(--iw-line) !important;
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: 0 7px 22px rgba(18,54,72,.045);
+}
+.path-mod-forum .forumpost.unread { border-inline-start: .3rem solid #d6a45e !important; }
+.forumpost .post-content-container, .forumpost .body-content-container { line-height: 2; }
+
+/* Files, reading, badges and competencies receive their own visual rhythm. */
+.path-user #region-main .filemanager,
+.path-files #region-main .filemanager,
+.path-backup #region-main .backup-restore {
+    padding: 1rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1.1rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.filemanager .fp-navbar, .file-picker .fp-navbar { padding: .75rem; border-radius: .75rem; background: var(--iw-card-soft); }
+.filemanager .dndupload-target, .filepicker .dndupload-target { border: 2px dashed #8bc7b9; border-radius: 1rem; background: var(--iw-card-soft); }
+.path-mod-book .book_content,
+.path-mod-page #region-main .generalbox,
+.path-mod-lesson .contents,
+.path-mod-wiki .wiki_content,
+.path-mod-glossary .entrybox {
+    max-width: 58rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid var(--iw-line);
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+    font-size: 1.06rem;
+    line-height: 2.1;
+}
+.path-badges #region-main .badgeinfo,
+.path-competency #region-main .competency-summary {
+    padding: 1.2rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1.15rem;
+    background: var(--iw-card);
+    box-shadow: var(--iw-page-shadow);
+}
+.path-badges .badges li { padding: 1rem; border: 1px solid var(--iw-line); border-radius: 1rem; background: var(--iw-card-soft); }
+.path-competency .competency-tree { padding: 1rem; border-radius: 1rem; background: var(--iw-card-soft); }
+
+/* Forms, tables, dialogs and controls — retain every native Moodle control. */
+body:not(.pagelayout-mydashboard) .mform,
+body:not(.pagelayout-mydashboard) .settingsform { color: var(--iw-ink); }
+body:not(.pagelayout-mydashboard) .mform fieldset,
+body:not(.pagelayout-mydashboard) .mform .fcontainer {
+    border-color: var(--iw-line);
+}
+body:not(.pagelayout-mydashboard) .mform .fitem { padding-block: .4rem; }
+body:not(.pagelayout-mydashboard) .form-control,
+body:not(.pagelayout-mydashboard) .form-select,
+body:not(.pagelayout-mydashboard) .custom-select {
+    min-height: 2.75rem;
+    border: 1px solid #c6d6d7;
+    border-radius: .72rem;
+    background-color: var(--iw-card);
+    color: var(--iw-ink);
+}
+body:not(.pagelayout-mydashboard) .form-control:focus,
+body:not(.pagelayout-mydashboard) .form-select:focus {
+    border-color: #5cae9d;
+    box-shadow: 0 0 0 .2rem rgba(92,174,157,.18);
+}
+body:not(.pagelayout-mydashboard) .btn { border-radius: .72rem; font-weight: 600; }
+body:not(.pagelayout-mydashboard) .btn-primary {
+    border-color: #126a67;
+    background: linear-gradient(135deg, #126a67, #1c8177);
+    box-shadow: 0 5px 13px rgba(18,106,103,.14);
+}
+body:not(.pagelayout-mydashboard) .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+body:not(.pagelayout-mydashboard) .generaltable,
+body:not(.pagelayout-mydashboard) .table { --bs-table-border-color: var(--iw-line); --bs-table-hover-bg: var(--iw-mint); --bs-table-striped-bg: var(--iw-card-soft); color: var(--iw-ink); }
+body:not(.pagelayout-mydashboard) .generaltable > thead > tr > th,
+body:not(.pagelayout-mydashboard) .table > thead > tr > th {
+    padding: .9rem .8rem;
+    background: linear-gradient(110deg, #e8f2ef, #f8f6ef);
+    color: #214b5b;
+    border-bottom: 1px solid #c8dcd7;
+    font-weight: 800;
+    white-space: nowrap;
+}
+body:not(.pagelayout-mydashboard) .generaltable > tbody > tr > td,
+body:not(.pagelayout-mydashboard) .generaltable > tbody > tr > th { padding: .82rem .8rem; vertical-align: middle; }
+body:not(.pagelayout-mydashboard) .dropdown-menu,
+body:not(.pagelayout-mydashboard) .modal-content,
+body:not(.pagelayout-mydashboard) .popover { border: 1px solid var(--iw-line); border-radius: 1rem; background: var(--iw-card); color: var(--iw-ink); box-shadow: var(--iw-page-shadow); }
+body:not(.pagelayout-mydashboard) :focus-visible { outline-color: var(--iw-focus); }
+
+/* Dark mode: all newly designed surfaces follow the existing Iwan switch. */
+body.fv-night:not(.pagelayout-mydashboard) #page.drawers .main-inner,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .card,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .box,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .generalbox,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .adminsettings,
+body.fv-night:not(.pagelayout-mydashboard) #region-main > .settingsform,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .tab-content,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .adminsearchresults,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-user #region-main .userlist,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-index #region-main #participantsform,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-profile .userprofile,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-view .userprofile,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-index #region-main .course_category_tree,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-index-category #region-main .course_category_tree,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-search #region-main .courses,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-management #region-main .coursecat-management,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-edit #region-main .mform,
+body.fv-night:not(.pagelayout-mydashboard) #page-course-editcategory #region-main .mform,
+body.fv-night:not(.pagelayout-mydashboard) .path-grade #region-main .gradeparent,
+body.fv-night:not(.pagelayout-mydashboard) .path-grade #region-main .user-grade,
+body.fv-night:not(.pagelayout-mydashboard) .path-calendar #region-main .maincalendar,
+body.fv-night:not(.pagelayout-mydashboard) .path-message #region-main .message-app,
+body.fv-night:not(.pagelayout-mydashboard) .path-message #region-main .notification-area,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-quiz #region-main .quizinfo,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-quiz #region-main .quizattemptsummary,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-assign #region-main .submissionstatustable,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-forum .forumpost,
+body.fv-night:not(.pagelayout-mydashboard) .path-badges #region-main .badgeinfo,
+body.fv-night:not(.pagelayout-mydashboard) .path-competency #region-main .competency-summary {
+    background: var(--iw-card);
+    border-color: var(--iw-line);
+    color: var(--iw-ink);
+}
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .admin_category,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .admin_settingpage,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .admin_externalpage,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-search #region-main .adminlink,
+body.fv-night:not(.pagelayout-mydashboard) .path-admin #region-main .settingsform .form-item,
+body.fv-night:not(.pagelayout-mydashboard) .path-admin #region-main .adminsettings .form-item,
+body.fv-night:not(.pagelayout-mydashboard) .path-course .coursebox,
+body.fv-night:not(.pagelayout-mydashboard) .course-content .course-section .section-item,
+body.fv-night:not(.pagelayout-mydashboard) .que .formulation,
+body.fv-night:not(.pagelayout-mydashboard) .que .info,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-assign #region-main .feedbacktable,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-book .book_content,
+body.fv-night:not(.pagelayout-mydashboard) .path-mod-page #region-main .generalbox {
+    background: var(--iw-card-soft);
+    border-color: var(--iw-line);
+    color: var(--iw-ink);
+}
+body.fv-night:not(.pagelayout-mydashboard) .userprofile .profile_tree .node_category,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-edit #region-main .mform,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-editadvanced #region-main .mform,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-preferences #region-main .card {
+    background: var(--iw-card);
+    border-color: var(--iw-line);
+    color: var(--iw-ink);
+}
+body.fv-night:not(.pagelayout-mydashboard) .generaltable > thead > tr > th,
+body.fv-night:not(.pagelayout-mydashboard) .table > thead > tr > th,
+body.fv-night:not(.pagelayout-mydashboard) #page-admin-user .userlist table thead th,
+body.fv-night:not(.pagelayout-mydashboard) #page-user-index #participantsform table thead th {
+    background: #24495a;
+    color: #e7f4f2;
+    border-color: var(--iw-line);
+}
+body.fv-night:not(.pagelayout-mydashboard) .form-control,
+body.fv-night:not(.pagelayout-mydashboard) .form-select,
+body.fv-night:not(.pagelayout-mydashboard) .custom-select { background-color: #102b3b; color: #edf6fa; border-color: #476879; }
+body.fv-night:not(.pagelayout-mydashboard) .path-calendar .calendarmonth th { background: #24495a; color: #edf6fa; }
+body.fv-night:not(.pagelayout-mydashboard) .path-calendar .calendarmonth td { background: #183547; }
+body.fv-night:not(.pagelayout-mydashboard) .path-calendar .calendarmonth td.today { background: #28564f; }
+body.fv-night:not(.pagelayout-mydashboard) .path-message .message-app .message.send:not(.selected) { background: #23594f; color: #f0faf7; }
+body.fv-night:not(.pagelayout-mydashboard) .path-message .message-app .message.received:not(.selected) { background: #294354; color: #edf6fa; }
+
+/* Responsive composition: art becomes a visible footer illustration, not a crop. */
+@media (max-width: 900px) {
+    .iw-section .iw-band { min-height: 8.3rem; }
+    .iw-section .iw-band::after { inset-inline-end: 13%; width: 35%; opacity: .78; }
+    .path-admin .secondary-navigation .moremenu { padding-block: .2rem; }
+    .userprofile .profile_tree { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+    .iw-section .iw-band { min-height: 8.6rem; padding: 1rem; align-items: flex-start; }
+    .iw-section .iw-band::after { inset-inline-end: 0; width: 44%; min-width: 140px; opacity: .48; }
+    .iw-section .iw-mark { max-width: 60%; }
+    .iw-section .iw-controls { width: 100%; justify-content: flex-start; }
+    .iw-section .iw-controls .iw-find > button,
+    .iw-section .iw-shortcuts summary { min-height: 2.55rem; padding: .48rem .7rem; font-size: .86rem; }
+    body:not(.pagelayout-mydashboard) #page.drawers .main-inner { padding: .55rem; border-radius: .9rem; }
+    #page-admin-search #region-main .tab-content,
+    #page-admin-user #region-main .userlist,
+    #page-user-index #region-main #participantsform { padding: .65rem; border-radius: .9rem; }
+    #page-admin-user .userlist table,
+    #page-user-index #participantsform table { min-width: 42rem; }
+    #page-user-profile .userprofile .page-context-header::after,
+    #page-user-view .userprofile .page-context-header::after { width: 7rem; opacity: .25; }
+    .path-calendar .calendarmonth { border-spacing: 2px; }
+    .path-calendar .calendarmonth td { padding: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .path-course .coursebox,
+    #page-admin-search #region-main .admin_category,
+    #page-admin-search #region-main .admin_settingpage,
+    #page-admin-search #region-main .admin_externalpage,
+    body:not(.pagelayout-mydashboard) .btn { transition: none; transform: none; }
+}
+
+/* Site administration navigation and category landing links (Boost 5.x markup). */
+#page-admin-search .secondary-navigation .moremenu .nav-link,
+.path-admin .secondary-navigation .moremenu .nav-link {
+    margin: .18rem .12rem;
+    padding: .68rem .95rem;
+    border: 1px solid transparent;
+    border-radius: .78rem .78rem .3rem .3rem;
+    color: var(--iw-dim);
+    font-weight: 700;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+#page-admin-search .secondary-navigation .moremenu .nav-link:hover,
+.path-admin .secondary-navigation .moremenu .nav-link:hover {
+    color: var(--iw-sea);
+    background: var(--iw-mint);
+    border-color: var(--iw-line);
+}
+#page-admin-search .secondary-navigation .moremenu .nav-link.active,
+.path-admin .secondary-navigation .moremenu .nav-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, #12394b, #176b69);
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(8,77,77,.16);
+}
+#page-admin-search .tab-content h2 {
+    padding: 1rem 1.2rem;
+    margin: .25rem 0 1.15rem;
+    border: 1px solid var(--iw-line);
+    border-radius: 1rem;
+    background: linear-gradient(110deg, var(--iw-card), var(--iw-card-soft));
+    box-shadow: 0 6px 18px rgba(18,54,72,.045);
+    color: var(--iw-ink);
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    font-weight: 800;
+}
+#page-admin-search .tab-content h3 {
+    position: relative;
+    padding: .75rem 1rem;
+    margin: 1.35rem 0 .65rem;
+    border-inline-start: .25rem solid #d5a45f;
+    border-radius: .65rem;
+    background: var(--iw-card-soft);
+    color: var(--iw-sea);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+#page-admin-search .tab-content .admin_category > a,
+#page-admin-search .tab-content .admin_settingpage > a,
+#page-admin-search .tab-content .admin_externalpage > a,
+#page-admin-search .tab-content .adminlink > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 3rem;
+    margin: .22rem .12rem;
+    padding: .68rem .85rem;
+    border: 1px solid var(--iw-line);
+    border-radius: .82rem;
+    background: var(--iw-card);
+    color: var(--iw-sea);
+    font-weight: 700;
+    line-height: 1.65;
+    text-decoration: none;
+    box-shadow: 0 3px 11px rgba(18,54,72,.035);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+#page-admin-search .tab-content .admin_category > a::before,
+#page-admin-search .tab-content .admin_settingpage > a::before,
+#page-admin-search .tab-content .admin_externalpage > a::before,
+#page-admin-search .tab-content .adminlink > a::before {
+    content: "";
+    flex: 0 0 .58rem;
+    width: .58rem;
+    height: .58rem;
+    border-radius: .2rem .55rem .2rem .55rem;
+    background: linear-gradient(135deg, #e8bb73, #61b5a5);
+    box-shadow: 0 0 0 4px rgba(97,181,165,.10);
+}
+#page-admin-search .tab-content .admin_category > a:hover,
+#page-admin-search .tab-content .admin_settingpage > a:hover,
+#page-admin-search .tab-content .admin_externalpage > a:hover,
+#page-admin-search .tab-content .adminlink > a:hover {
+    transform: translateY(-2px);
+    border-color: #83bfb2;
+    background: var(--iw-card-soft);
+    box-shadow: 0 9px 22px rgba(18,74,78,.08);
+}
+body.fv-night #page-admin-search .tab-content .admin_category > a,
+body.fv-night #page-admin-search .tab-content .admin_settingpage > a,
+body.fv-night #page-admin-search .tab-content .admin_externalpage > a,
+body.fv-night #page-admin-search .tab-content .adminlink > a {
+    background: var(--iw-card-soft);
+    color: var(--iw-ink);
+    border-color: var(--iw-line);
+}
+@media (max-width: 767.98px) {
+    #page-admin-search .tab-content .admin_category > a,
+    #page-admin-search .tab-content .admin_settingpage > a,
+    #page-admin-search .tab-content .admin_externalpage > a,
+    #page-admin-search .tab-content .adminlink > a { max-width: 100%; }
+}
+
+
+body.fv-night.path-admin .secondary-navigation .moremenu .nav-link {
+    color: #c7dce4;
+}
+body.fv-night.path-admin .secondary-navigation .moremenu .nav-link.active {
+    color: #fff;
+}
+body.fv-night.path-admin .secondary-navigation .moremenu .dropdown-item {
+    color: var(--iw-ink);
+}
+body.fv-night.path-admin .secondary-navigation .moremenu .dropdown-item:hover {
+    color: var(--iw-ink);
+    background: var(--iw-mint);
+}

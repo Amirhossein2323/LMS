@@ -1,0 +1,28 @@
+# Moodle local installation configuration and runtime data
+/config.php
+/moodledata/
+/localcache/
+/cache/
+/temp/
+/trashdir/
+/sessions/
+/.maintenance
+
+# Local environment and IDE files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Local logs and database exports
+*.log
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+# Temporary archives
+*.zip
+*.tar
+*.tar.gz

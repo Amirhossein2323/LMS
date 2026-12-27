@@ -1,0 +1,71 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<div class="fv d-print-none {{#dashboard}}fv-desk{{/dashboard}}">
+    <div class="fv-tools">
+        <strong>{{#str}}brand, theme_iwan{{/str}}</strong>
+        <span>{{#str}}training, theme_iwan{{/str}}</span>
+        <button type="button" class="fv-switch" hidden aria-pressed="false">
+            <i class="fa fa-moon" aria-hidden="true"></i> {{#str}}mode, theme_iwan{{/str}}
+        </button>
+    </div>
+    <div class="fv-grid">
+        {{#dashboard}}
+        <details class="fv-side" open>
+            <summary><i class="fa fa-bars" aria-hidden="true"></i>{{#str}}quick, theme_iwan{{/str}}</summary>
+            <nav aria-label="{{#str}}quick, theme_iwan{{/str}}">
+                {{#admin}}
+                <a href="{{config.wwwroot}}/admin/user.php"><i class="fa fa-users"></i>{{#str}}people, theme_iwan{{/str}}</a>
+                {{/admin}}
+                <a href="{{config.wwwroot}}/course/index.php"><i class="fa fa-layer-group"></i>{{#str}}cataloglink, theme_iwan{{/str}}</a>
+                {{#calendar}}<a href="{{config.wwwroot}}/calendar/view.php?view=month"><i class="fa fa-calendar"></i>{{#str}}calendarlink, theme_iwan{{/str}}</a>{{/calendar}}
+                <a href="{{config.wwwroot}}/user/profile.php"><i class="fa fa-user"></i>{{#str}}personal, theme_iwan{{/str}}</a>
+                <a href="{{config.wwwroot}}/user/preferences.php"><i class="fa fa-sliders"></i>{{#str}}tools, theme_iwan{{/str}}</a>
+            </nav>
+        </details>
+        {{/dashboard}}
+        {{^compact}}
+        <div class="iw-portal {{#dashboard}}fv-welcome{{/dashboard}}">
+            <div class="iw-copy">
+                {{#dashboard}}<div class="iw-label">{{label}}</div>{{/dashboard}}
+                <h2><bdi>{{{title}}}</bdi></h2>
+                {{#home}}
+                <form class="iw-search" role="search" action="{{config.wwwroot}}/course/search.php" method="get">
+                    <input type="search" class="form-control" name="search" required
+                        placeholder="{{#str}}searchcourses{{/str}}" aria-label="{{#str}}searchcourses{{/str}}">
+                    <button class="btn iw-go" type="submit" aria-label="{{#str}}search{{/str}}">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                    </button>
+                </form>
+                {{/home}}
+                {{#tracked}}
+                <div class="fv-progress">
+                    <label for="fv-track">{{#str}}progresslabel, theme_iwan{{/str}} · {{percent}}%</label>
+                    <progress id="fv-track" max="100" value="{{percent}}"></progress>
+                </div>
+                {{/tracked}}
+                <div class="iw-actions">
+                    <a class="btn iw-go" href="{{url}}">{{action}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    {{#createurl}}<a class="btn iw-date" href="{{createurl}}"><i class="fa fa-plus"></i>{{#str}}newcourse, theme_iwan{{/str}}</a>{{/createurl}}
+                </div>
+            </div>
+            {{#home}}{{> theme_iwan/courtyard }}{{/home}}
+            {{#dashboard}}<div class="fv-tile" aria-hidden="true"></div>{{/dashboard}}
+        </div>
+        {{/compact}}
+        {{#compact}}
+        <div class="fv-compact">
+            <a class="btn btn-primary" href="{{url}}">{{action}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            {{#calendar}}<a class="btn btn-outline-primary" href="{{config.wwwroot}}/calendar/view.php?view=month">{{#str}}calendarlink, theme_iwan{{/str}}</a>{{/calendar}}
+        </div>
+        {{/compact}}
+    </div>
+    {{#dashboard}}
+    <div class="fv-stats">
+        {{#metrics}}
+        <div class="fv-stat"><i class="fa fa-{{icon}}" aria-hidden="true"></i><span>{{name}}</span><strong>{{value}}</strong></div>
+        {{/metrics}}
+    </div>
+    {{/dashboard}}
+</div>
+{{#js}}
+require(['theme_iwan/workspace'], function(workspace) { workspace.init(); });
+{{/js}}

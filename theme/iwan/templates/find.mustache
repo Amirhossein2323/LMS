@@ -1,0 +1,19 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<div class="iw-find d-print-none" hidden>
+    <button class="btn btn-outline-primary" type="button" aria-haspopup="dialog">
+        <i class="fa fa-search" aria-hidden="true"></i> {{#str}}jumpcourse, theme_iwan{{/str}}
+    </button>
+    <dialog aria-labelledby="iw-find-title">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="m-0" id="iw-find-title">{{#str}}jumpcourse, theme_iwan{{/str}}</h2>
+            <button type="button" class="btn-close" aria-label="{{#str}}close{{/str}}"></button>
+        </div>
+        <input type="search" class="form-control mb-2" autofocus autocomplete="off"
+            aria-label="{{#str}}filter, theme_iwan{{/str}}" placeholder="{{#str}}filter, theme_iwan{{/str}}">
+        <div role="status" data-loading="{{#str}}loading, theme_iwan{{/str}}" data-empty="{{#str}}empty, theme_iwan{{/str}}"></div>
+        <ul class="list-unstyled mb-0"></ul>
+    </dialog>
+</div>
+{{#js}}
+require(['theme_iwan/find'], function(finder) { finder.init(); });
+{{/js}}
