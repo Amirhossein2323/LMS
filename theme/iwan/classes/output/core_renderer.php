@@ -4,8 +4,48 @@ namespace theme_iwan\output;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Fanava learning workspace. All personal data comes from the current Moodle session. */
+/** FanAmooz learning workspace. All personal data comes from the current Moodle session. */
 class core_renderer extends \theme_boost\output\core_renderer {
+    /** Use the bundled brand independently of the site-wide uploaded logos. */
+    public function get_logo_url($maxwidth = null, $maxheight = 200) {
+        return $this->image_url('fanamooz', 'theme_iwan');
+    }
+
+    public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
+        return $this->image_url('fanamooz', 'theme_iwan');
+    }
+
+    public function favicon() {
+        return $this->image_url('fanamooz-tab', 'theme_iwan');
+    }
+
+    /** Keep Moodle's login form, authentication providers and validation intact. */
+    public function render_from_template($templatename, $context) {
+        if ($templatename === 'core/loginform' && is_object($context)) {
+            $context = clone $context;
+            $context->sitename = $this->label('brand');
+        }
+        return parent::render_from_template($templatename, $context);
+    }
+
+    public function context_header($headerinfo = null, $headinglevel = 1): string {
+        if ($this->page->pagetype === 'site-index' && empty($headerinfo['heading'])) {
+            $headerinfo = $headerinfo ?? [];
+            $headerinfo['heading'] = $this->label('brand');
+        }
+        return parent::context_header($headerinfo, $headinglevel);
+    }
+
+    public function page_title() {
+        if ($this->page->pagetype === 'site-index') {
+            return $this->label('brand');
+        }
+        if ($this->page->pagetype === 'login-index') {
+            return get_string('loginto', 'core', $this->label('brand'));
+        }
+        return parent::page_title();
+    }
+
     private function label(string $key): string {
         return get_string($key, 'theme_iwan');
     }
@@ -204,19 +244,19 @@ class core_renderer extends \theme_boost\output\core_renderer {
             ['#4e4061', '#dfbed2', '#8e7196', '#ffd39e'],
         ];
         [$base, $light, $mid, $sun] = $palettes[abs($id) % count($palettes)];
+        // A book, a learning curve and a video lesson.
         $motifs = [
-            '<path fill="' . $mid . '" d="M0 67H400V180H0Z"/>' .
-            '<path fill="' . $base . '" d="M0 180V135a43 43 0 0 1 86 0V180h18V135a43 43 0 0 1 86 0V180h18V135a43 43 0 0 1 86 0V180h18V135a43 43 0 0 1 86 0V180Z"/>' .
-            '<path d="M0 77H400" stroke="' . $light . '" stroke-width="3"/>',
-            '<path fill="' . $mid . '" d="M0 145L165 28L400 170V180H0"/>' .
-            '<path fill="' . $light . '" d="M0 180V142H42V125H83V108H124V91H165V74H206V57H247V40H288V23H329V6H400V180"/>' .
-            '<path fill="' . $mid . '" d="M220 180V124A64 64 0 0 1 348 124V180"/>',
-            '<path fill="' . $mid . '" d="M0 180V100L400 45V180"/>' .
-            '<path fill="' . $light . '" d="M94 180V24H254V180"/>' .
-            '<path fill="' . $base . '" d="M115 180V119Q115 73 174 44Q233 73 233 119V180"/>' .
-            '<path fill="' . $mid . '" d="M136 180V125Q136 94 174 74Q212 94 212 125V180"/>',
+            '<path fill="' . $mid . '" d="M0 180V135L400 94V180Z"/>' .
+            '<path fill="' . $light . '" d="M65 70Q126 58 180 89V164Q130 136 65 146ZM190 89Q229 67 294 77V146Q234 136 190 164Z"/>' .
+            '<path fill="' . $sun . '" d="M90 73h18v47l-9-8-9 8Z"/>',
+            '<path fill="' . $mid . '" d="M0 180V165L111 124L192 136L320 60L400 75V180Z"/>' .
+            '<path fill="' . $light . '" d="M120 180v-35h37v35zm61 0v-57h37v57zm61 0v-86h37v86zm61 0V64h37v116Z"/>' .
+            '<path fill="none" stroke="' . $sun . '" stroke-width="6" d="M109 118L168 86L211 93L320 28"/>',
+            '<rect x="94" y="26" width="194" height="127" rx="12" fill="' . $mid . '" stroke="' . $light . '" stroke-width="5"/>' .
+            '<path fill="' . $sun . '" d="M173 58V119L222 89Z"/>' .
+            '<path fill="' . $light . '" d="M71 157H311L297 169H85Z"/>',
         ];
-        $x = [286, 86, 306][abs($id) % 3];
+        $x = [321, 68, 327][abs($id) % 3];
         return '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 0 400 180">' .
             '<rect width="400" height="180" fill="' . $base . '"/>' .
             '<circle cx="' . $x . '" cy="62" r="37" fill="' . $sun . '"/>' .

@@ -43,16 +43,7 @@ h3 { font-size: 1.2rem; }
     box-shadow: 0 2px 12px rgba(19, 50, 67, .045);
     border-bottom: 1px solid $border-color;
     .navbar-brand { color: $ink; font-weight: 700; }
-    .navbar-brand:not(:has(img))::before {
-        content: "";
-        display: block;
-        width: 1.5rem;
-        height: 1.8rem;
-        margin-inline-end: .6rem;
-        background: $primary;
-        border-radius: 1rem 1rem .18rem .18rem;
-        box-shadow: inset 0 0 0 4px $primary, inset 0 0 0 6px #bde8d9;
-    }
+    .iw-knot { margin-inline-end: .55rem; flex-shrink: 0; }
 }
 .moremenu .nav-link.active { font-weight: 700; color: $primary; }
 .moremenu .nav-link:hover { background-color: $mist; }
@@ -130,7 +121,7 @@ body:not(.editing) .activity-item:hover { background-color: #f4f9f8; }
 .iw-portal {
     border-radius: 1.15rem;
     margin: 0 0 1.4rem;
-    .iw-art { width: 49%; inset-inline-end: 0; max-height: 100%; }
+    .iw-art { width: 44%; inset-inline-end: 0; max-height: 100%; }
     .iw-copy { width: 56%; padding: clamp(1.35rem, 3vw, 2.4rem); }
     h2 { font-size: clamp(1.35rem, 2.1vw, 2rem); margin: .45rem 0 1.25rem; color: white; overflow-wrap: anywhere; }
     .iw-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -298,7 +289,7 @@ body.pagelayout-course:not(.editing) {
     .iw-portal .iw-actions { gap: .4rem; }
 }
 
-// Fanava • home, dashboard and course directory.
+// FanAmooz • home, dashboard and course directory.
 .fv {
     --fv-surface: #fff;
     --fv-ink: #143347;
@@ -371,10 +362,11 @@ body.pagelayout-course:not(.editing) {
 }
 .fv-tile {
     position: absolute;
-    inset-inline-end: -4%;
-    width: 36%;
-    aspect-ratio: 1;
-    background: url([[pix:theme_iwan|rosette]]) center/contain no-repeat;
+    inset-inline-end: 2%;
+    width: 26%;
+    aspect-ratio: 14 / 9;
+    max-height: 80%;
+    background: url([[pix:theme_iwan|progress]]) center/contain no-repeat;
     z-index: -1;
 }
 .fv-stats {
@@ -408,12 +400,12 @@ body.pagelayout-frontpage #page.drawers .main-inner { max-width: 74rem; }
 body.pagelayout-frontpage #page-header { max-width: none; }
 .iw-login .iw-name { font-size: clamp(1.55rem, 2.5vw, 2rem); line-height: 1.55; }
 .iw-login .iw-panel { min-height: 26rem; padding-bottom: 57%; }
-.iw-login .iw-art { width: 110%; inset-inline-start: -5%; }
+.iw-login .iw-art { width: 100%; inset-inline-start: 0; }
 body.pagelayout-login #page { background-size: 26px 26px; }
 @media (max-width: 767.98px) {
     .iw-login .iw-panel { min-height: 7rem; padding-bottom: 1.25rem; }
     .iw-login .iw-name { font-size: 1.15rem; }
-    .iw-login .iw-art { width: 48%; inset-inline-start: auto; }
+    .iw-login .iw-art { width: 43%; inset-inline-start: auto; }
     .fv .iw-portal { display: block; }
     .fv .fv-welcome .iw-copy { width: 100%; padding: 1.25rem; }
     .fv-tile { width: 10rem; top: -3rem; inset-inline-end: -4rem; opacity: .24; }
@@ -495,4 +487,174 @@ body.fv-night {
     .fv .fv-welcome .iw-copy { width: 68%; }
     .fv .fv-welcome .iw-actions .btn { font-size: .95rem; }
     .pagelayout-mydashboard .fv, .pagelayout-mycourses .fv { margin-inline: 1rem; }
+}
+
+// FanAmooz identity.
+body.fv-night .navbar .iw-knot {
+    content: url([[pix:theme_iwan|fanamooz-dark]]);
+}
+.iw-login .iw-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.iw-login .iw-identity::before {
+    content: "";
+    display: block;
+    margin: 0 auto .65rem;
+    width: clamp(5rem, 10vw, 8rem);
+    aspect-ratio: 1;
+    background: url([[pix:theme_iwan|fanamooz-dark]]) center/contain no-repeat;
+}
+.iw-login .iw-identity .iw-name { margin: 0; color: #fff; }
+.iw-login .iw-training { color: #a1e2df; line-height: 1.8; margin-top: .3rem; }
+.iw-login .login-logo { text-align: center; margin-bottom: .85rem; }
+.iw-login .login-logo #logoimage { width: 5rem; height: 5rem; }
+.iw-login .login-container #loginbtn {
+    background: #24377b;
+    color: #fff;
+    border-color: #24377b;
+}
+.iw-login .login-container #loginbtn:hover { background: #172958; }
+@media (max-width: 767.98px) {
+    .iw-login .iw-identity::before { display: none; }
+    .iw-login .iw-training { font-size: .82rem; }
+    .iw-login .login-logo #logoimage { width: 3.5rem; height: 3.5rem; }
+}
+.iw-login #loginlogo h1.login-heading.visually-hidden {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: .85rem 0 1.5rem !important;
+    white-space: normal !important;
+    clip: auto !important;
+    overflow: visible !important;
+    text-align: center;
+}
+@media (max-width: 767.98px) {
+    .navbar.fixed-top .navbar-brand { margin-inline-end: .25rem !important; }
+    .navbar.fixed-top .iw-knot { margin: 0; width: 1.6rem; height: 1.6rem; }
+}
+
+/* FanAmooz login layout v1. Only Moodle's login/index.php. */
+#page-login-index .iw-login .iw-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: 0;
+    min-width: 0;
+    justify-content: flex-start;
+    background: #172f43;
+}
+#page-login-index .iw-login .iw-identity {
+    margin: auto;
+    max-width: 100%;
+    padding: 2rem 1.25rem 1rem;
+    overflow-wrap: anywhere;
+}
+#page-login-index .iw-login .iw-identity::before {
+    display: block;
+    width: clamp(4rem, 5.6vw, 4.75rem);
+    height: clamp(4rem, 5.6vw, 4.75rem);
+    margin: 0 auto .875rem;
+}
+#page-login-index .iw-login .iw-identity .iw-name {
+    font-size: 1.875rem;
+    line-height: 1.45;
+    font-weight: 700;
+}
+#page-login-index .iw-login .iw-training {
+    margin-top: .35rem;
+    font-size: .9375rem;
+    line-height: 1.8;
+}
+#page-login-index .iw-login .iw-panel .iw-art {
+    position: static;
+    flex: none;
+    width: 100%;
+    height: auto;
+    z-index: auto;
+}
+#page-login-index .iw-login .login-container {
+    padding: 2rem clamp(1.75rem, 4vw, 3.5rem);
+    min-width: 0;
+}
+#page-login-index .iw-login #loginlogo {
+    display: block;
+    margin: 0 0 1.5rem;
+    text-align: start;
+}
+#page-login-index .iw-login #loginlogo #logoimage {
+    display: none;
+}
+#page-login-index .iw-login #loginlogo h1.login-heading.visually-hidden {
+    display: block;
+    text-align: start;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.55;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+#page-login-index .iw-login .login-form label.visually-hidden {
+    display: block;
+    line-height: 1.6;
+    margin-bottom: .375rem !important;
+}
+#page-login-index .iw-login .login-form .form-control {
+    min-height: 2.875rem;
+    font-size: 1rem;
+    border-color: #8396a4;
+}
+#page-login-index .iw-login .login-form #loginbtn {
+    min-height: 3rem;
+    padding-block: .6rem;
+}
+#page-login-index .iw-login .login-container :focus-visible {
+    outline: 3px solid #006e78;
+    outline-offset: 3px;
+}
+#page-login-index .iw-login .login-container .login-divider {
+    margin-block: .875rem;
+}
+#page-login-index .iw-login .loginform > .d-flex {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+    align-items: center;
+}
+#page-login-index .iw-login .login-container h2.login-heading {
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+@media (max-width: 767.98px) {
+    body#page-login-index #page {
+        padding: .875rem !important;
+    }
+    #page-login-index .iw-login .iw-panel {
+        padding: 1rem 1.25rem;
+        border-radius: 1.25rem 1.25rem 0 0;
+    }
+    #page-login-index .iw-login .iw-identity {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: .875rem;
+        align-items: center;
+        text-align: start;
+        padding: 0;
+        margin: 0;
+    }
+    #page-login-index .iw-login .iw-identity::before {
+        grid-row: 1 / 3;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0;
+    }
+    #page-login-index .iw-login .iw-identity .iw-name { font-size: 1.25rem; }
+    #page-login-index .iw-login .iw-training { font-size: .8125rem; margin: 0; }
+    #page-login-index .iw-login .iw-panel .iw-art { display: none; }
+    #page-login-index .iw-login .login-container { padding: 1.25rem; }
+    #page-login-index .iw-login #loginlogo { margin-bottom: 1rem; }
+    #page-login-index .iw-login #loginlogo h1.login-heading.visually-hidden { font-size: 1.25rem; }
 }
